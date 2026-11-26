@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'package:theme/src/display/display_shared.dart';
 import 'package:theme/src/display/ui_key_value.dart';
@@ -151,56 +154,67 @@ class UiListTile extends StatelessWidget {
       );
     }
 
+    final primary = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: text.bodyMedium?.copyWith(color: titleColor),
+        ),
+        if (subtitle != null)
+          Padding(
+            padding: const EdgeInsets.only(top: UiSpace.xxs),
+            child: Text(
+              subtitle!,
+              maxLines: maxSubtitleLines,
+              overflow: TextOverflow.ellipsis,
+              style: text.bodySmall?.copyWith(color: mutedColor),
+            ),
+          ),
+      ],
+    );
+
+    final valueText = value == null
+        ? null
+        : Text(
+            value!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.end,
+            style: text.bodyMedium?.copyWith(color: mutedColor),
+          );
+
+    Widget? end;
+    if (valueText != null && trailing != null) {
+      end = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(child: valueText),
+          const SizedBox(width: UiSpace.sm),
+          trailing!,
+        ],
+      );
+    } else {
+      end = trailing ?? valueText;
+    }
+
     final body = Padding(
       padding: EdgeInsets.only(right: UiSpace.page, top: dense ? 6 : UiSpace.sm, bottom: dense ? 6 : UiSpace.sm),
       child: Row(
         children: [
           Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.bodyMedium?.copyWith(color: titleColor),
-                ),
-                if (subtitle != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: UiSpace.xxs),
-                    child: Text(
-                      subtitle!,
-                      maxLines: maxSubtitleLines,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodySmall?.copyWith(color: mutedColor),
-                    ),
+            child: end == null
+                ? primary
+                : _TileSplitRow(
+                    gap: UiSpace.sm,
+                    minPrimaryWidth: 72,
+                    textDirection: Directionality.of(context),
+                    children: [primary, end],
                   ),
-              ],
-            ),
           ),
-          if (value != null)
-            Flexible(
-              child: Padding(
-                padding: const EdgeInsets.only(left: UiSpace.sm),
-                child: Text(
-                  value!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.end,
-                  style: text.bodyMedium?.copyWith(color: mutedColor),
-                ),
-              ),
-            ),
-          // Flexible: a wide trailing control (a button with a long label)
-          // shrinks and ellipsizes instead of overflowing on narrow phones.
-          if (trailing != null)
-            Flexible(
-              child: Padding(
-                padding: const EdgeInsets.only(left: UiSpace.sm),
-                child: trailing,
-              ),
-            ),
           if (chevron)
             Padding(
               padding: const EdgeInsets.only(left: UiSpace.sm),
@@ -424,4 +438,179 @@ class _GroupFooter extends StatelessWidget {
       child: Text(text, style: style),
     );
   }
+}
+
+/// Two-slot row for [UiListTile]: lays out the trailing control at its natural
+/// width up to `maxWidth - minPrimaryWidth - gap` (so wide controls shrink
+/// cleanly without capping normal controls at 50%), aligns it to the end edge,
+/// and gives all remaining width to the title column.
+class _TileSplitRow extends MultiChildRenderObjectWidget {
+  const _TileSplitRow({
+    required this.gap,
+    required this.minPrimaryWidth,
+    required this.textDirection,
+    required super.children,
+  });
+
+  final double gap;
+  final double minPrimaryWidth;
+  final TextDirection textDirection;
+
+  @override
+  _RenderTileSplitRow createRenderObject(BuildContext context) =>
+      _RenderTileSplitRow(gap: gap, minPrimaryWidth: minPrimaryWidth, textDirection: textDirection);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderTileSplitRow renderObject) {
+    renderObject
+      ..gap = gap
+      ..minPrimaryWidth = minPrimaryWidth
+      ..textDirection = textDirection;
+  }
+}
+
+class _TileSplitParentData extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderTileSplitRow extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _TileSplitParentData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _TileSplitParentData> {
+  _RenderTileSplitRow({required double gap, required double minPrimaryWidth, required TextDirection textDirection})
+    : _gap = gap,
+      _minPrimaryWidth = minPrimaryWidth,
+      _textDirection = textDirection;
+
+  double _gap;
+  double get gap => _gap;
+  set gap(double v) {
+    if (_gap == v) return;
+    _gap = v;
+    markNeedsLayout();
+  }
+
+  double _minPrimaryWidth;
+  double get minPrimaryWidth => _minPrimaryWidth;
+  set minPrimaryWidth(double v) {
+    if (_minPrimaryWidth == v) return;
+    _minPrimaryWidth = v;
+    markNeedsLayout();
+  }
+
+  TextDirection _textDirection;
+  TextDirection get textDirection => _textDirection;
+  set textDirection(TextDirection v) {
+    if (_textDirection == v) return;
+    _textDirection = v;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _TileSplitParentData) child.parentData = _TileSplitParentData();
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) {
+    final p = firstChild;
+    final s = p == null ? null : childAfter(p);
+    if (p == null) return 0;
+    return p.getMinIntrinsicWidth(height) + (s == null ? 0 : gap + s.getMinIntrinsicWidth(height));
+  }
+
+  @override
+  double computeMaxIntrinsicWidth(double height) {
+    final p = firstChild;
+    final s = p == null ? null : childAfter(p);
+    if (p == null) return 0;
+    return p.getMaxIntrinsicWidth(height) + (s == null ? 0 : gap + s.getMaxIntrinsicWidth(height));
+  }
+
+  @override
+  double computeMinIntrinsicHeight(double width) {
+    final p = firstChild;
+    final s = p == null ? null : childAfter(p);
+    if (p == null) return 0;
+    if (s == null) return p.getMinIntrinsicHeight(width);
+    if (!width.isFinite) return math.max(p.getMinIntrinsicHeight(width), s.getMinIntrinsicHeight(width));
+    final minP = math.min(minPrimaryWidth, width * 0.3);
+    final maxS = math.max(0.0, width - minP - gap);
+    final sW = math.min(maxS, s.getMaxIntrinsicWidth(double.infinity));
+    final pW = math.max(0.0, width - sW - gap);
+    return math.max(p.getMinIntrinsicHeight(pW), s.getMinIntrinsicHeight(sW));
+  }
+
+  @override
+  double computeMaxIntrinsicHeight(double width) => computeMinIntrinsicHeight(width);
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final p = firstChild;
+    final s = p == null ? null : childAfter(p);
+    if (p == null) return constraints.smallest;
+    if (s == null) return constraints.constrain(p.getDryLayout(constraints));
+    if (constraints.maxWidth.isFinite) {
+      final maxW = constraints.maxWidth;
+      final minP = math.min(minPrimaryWidth, maxW * 0.3);
+      final sSize = s.getDryLayout(
+        BoxConstraints(maxWidth: math.max(0.0, maxW - minP - gap), maxHeight: constraints.maxHeight),
+      );
+      final pW = math.max(0.0, maxW - sSize.width - gap);
+      final pSize = p.getDryLayout(BoxConstraints(minWidth: pW, maxWidth: pW, maxHeight: constraints.maxHeight));
+      return constraints.constrain(Size(maxW, math.max(pSize.height, sSize.height)));
+    }
+    final sSize = s.getDryLayout(BoxConstraints(maxHeight: constraints.maxHeight));
+    final pSize = p.getDryLayout(BoxConstraints(maxHeight: constraints.maxHeight));
+    return constraints.constrain(Size(pSize.width + gap + sSize.width, math.max(pSize.height, sSize.height)));
+  }
+
+  @override
+  void performLayout() {
+    final p = firstChild;
+    final s = p == null ? null : childAfter(p);
+    if (p == null) {
+      size = constraints.smallest;
+      return;
+    }
+    if (s == null) {
+      p.layout(constraints, parentUsesSize: true);
+      (p.parentData! as _TileSplitParentData).offset = Offset.zero;
+      size = constraints.constrain(p.size);
+      return;
+    }
+    final double width;
+    if (constraints.maxWidth.isFinite) {
+      final maxW = constraints.maxWidth;
+      final minP = math.min(minPrimaryWidth, maxW * 0.3);
+      s.layout(
+        BoxConstraints(maxWidth: math.max(0.0, maxW - minP - gap), maxHeight: constraints.maxHeight),
+        parentUsesSize: true,
+      );
+      final pW = math.max(0.0, maxW - s.size.width - gap);
+      p.layout(BoxConstraints(minWidth: pW, maxWidth: pW, maxHeight: constraints.maxHeight), parentUsesSize: true);
+      width = maxW;
+    } else {
+      s.layout(BoxConstraints(maxHeight: constraints.maxHeight), parentUsesSize: true);
+      p.layout(BoxConstraints(maxHeight: constraints.maxHeight), parentUsesSize: true);
+      width = p.size.width + gap + s.size.width;
+    }
+    size = constraints.constrain(Size(width, math.max(p.size.height, s.size.height)));
+    final pY = (size.height - p.size.height) / 2;
+    final sY = (size.height - s.size.height) / 2;
+    final pData = p.parentData! as _TileSplitParentData;
+    final sData = s.parentData! as _TileSplitParentData;
+    if (textDirection == TextDirection.ltr) {
+      pData.offset = Offset(0, pY);
+      sData.offset = Offset(size.width - s.size.width, sY);
+    } else {
+      sData.offset = Offset(0, sY);
+      pData.offset = Offset(size.width - p.size.width, pY);
+    }
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      defaultHitTestChildren(result, position: position);
+
+  @override
+  void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
 }

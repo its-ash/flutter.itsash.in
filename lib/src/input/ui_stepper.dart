@@ -263,11 +263,10 @@ class _UiStepperState<T extends num> extends State<UiStepper<T>> {
           if (widget.expand)
             Expanded(child: center)
           else if (widget.editable)
-            SizedBox(width: 64, child: center)
+            Flexible(child: SizedBox(width: 64, child: center))
           else
-            ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 24, maxWidth: 96),
-              child: IntrinsicWidth(child: center),
+            Flexible(
+              child: ConstrainedBox(constraints: const BoxConstraints(minWidth: 24, maxWidth: 96), child: center),
             ),
           _button(Icons.add_rounded, 'Increase', 1, _canInc),
         ],

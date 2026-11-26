@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:theme/src/display/display.dart';
-import 'package:theme/src/foundation/foundation.dart';
+import 'package:theme/theme.dart';
 
 Future<void> pumpUi(
   WidgetTester tester,
@@ -170,6 +169,48 @@ void main() {
         expect(tester.widget<Text>(find.text('Off')).style!.color, colors.textDisabled);
       });
     }
+    testWidgets('trailing aligns right and wide trailing controls do not overflow on 320px', (tester) async {
+      await pumpUi(
+        tester,
+        UiListGroup(
+          children: [
+            UiListTile('Version', value: '5.0.0', icon: Icons.tag_rounded),
+            UiListTile(
+              'Reference pitch (A4)',
+              icon: Icons.music_note_rounded,
+              trailing: UiStepper<int>(value: 440, min: 415, max: 466, format: (v) => '$v Hz', onChanged: (_) {}),
+            ),
+            UiListTile(
+              'Theme',
+              icon: Icons.brightness_6_rounded,
+              trailing: SizedBox(
+                width: 220,
+                child: UiSegmentedControl<int>(
+                  const [UiSegment(0, label: 'Light'), UiSegment(1, label: 'Dark'), UiSegment(2, label: 'Auto')],
+                  value: 0,
+                  size: UiSize.sm,
+                  onChanged: (_) {},
+                ),
+              ),
+            ),
+            UiListTile(
+              'Long action',
+              trailing: UiButton('An extremely long trailing button label', size: UiSize.sm, onPressed: () {}),
+            ),
+          ],
+        ),
+        width: 320,
+      );
+      expect(tester.takeException(), isNull);
+      final groupRight = tester.getTopRight(find.byType(UiListGroup)).dx;
+      final valueRight = tester.getTopRight(find.text('5.0.0')).dx;
+      expect(groupRight - valueRight, closeTo(UiSpace.page, 1.0));
+    });
+
+    testWidgets('works inside IntrinsicWidth', (tester) async {
+      await pumpUi(tester, const IntrinsicWidth(child: UiListTile('Title', value: 'Value', chevron: true)));
+      expect(tester.takeException(), isNull);
+    });
   });
 
   group('UiAvatar', () {
