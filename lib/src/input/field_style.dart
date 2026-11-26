@@ -47,9 +47,9 @@ Color fieldFill(UiColors c) => c.background;
 
 /// Outline of a field for its state.
 BorderSide fieldBorder(UiColors c, {bool focused = false, bool hasError = false, bool enabled = true}) {
-  if (hasError) return BorderSide(color: c.danger, width: focused ? 1.5 : 1);
+  if (hasError) return BorderSide(color: c.danger, width: focused ? 2 : 1);
   if (!enabled) return BorderSide(color: c.border);
-  if (focused) return BorderSide(color: c.accent, width: 1.5);
+  if (focused) return BorderSide(color: c.accent, width: 2);
   return BorderSide(color: c.borderStrong);
 }
 

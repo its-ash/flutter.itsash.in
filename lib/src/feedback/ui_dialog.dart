@@ -226,7 +226,7 @@ class _DialogFrame extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: c.surfaceRaised,
-            borderRadius: UiRadius.all(UiRadius.lg),
+            borderRadius: UiRadius.all(UiRadius.xl),
             boxShadow: context.shadowLg,
           ),
           child: Padding(

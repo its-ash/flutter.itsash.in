@@ -43,11 +43,11 @@ extension UiContext on BuildContext {
 /// ```
 extension UiResponsive on BuildContext {
   T responsive<T>({required T compact, T? medium, T? expanded, T? large}) => switch (breakpoint) {
-        UiBreakpoint.compact => compact,
-        UiBreakpoint.medium => medium ?? compact,
-        UiBreakpoint.expanded => expanded ?? medium ?? compact,
-        UiBreakpoint.large => large ?? expanded ?? medium ?? compact,
-      };
+    UiBreakpoint.compact => compact,
+    UiBreakpoint.medium => medium ?? compact,
+    UiBreakpoint.expanded => expanded ?? medium ?? compact,
+    UiBreakpoint.large => large ?? expanded ?? medium ?? compact,
+  };
 }
 
 /// Vertical or horizontal gap that adapts to its parent `Flex`.

@@ -170,7 +170,9 @@ class _UiUpdateSectionState extends State<UiUpdateSection> {
     final ok = await UiUrl.open(url);
     if (!mounted) return;
     context.showToast(
-      ok ? 'Downloading the update. Open the file when it finishes to install it.' : 'Could not open the download link.',
+      ok
+          ? 'Downloading the update. Open the file when it finishes to install it.'
+          : 'Could not open the download link.',
       status: ok ? UiStatus.success : UiStatus.danger,
     );
   }

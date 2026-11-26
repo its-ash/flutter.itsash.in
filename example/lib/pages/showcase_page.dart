@@ -81,7 +81,7 @@ class _ShopScreenState extends State<_ShopScreen> {
         children: [
           Row(
             children: [
-              Expanded(child: Text('NOVA', style: context.text.displaySmall)),
+              Expanded(child: Text('Store', style: context.text.displaySmall)),
               UiIconButton(
                 Icons.search_rounded,
                 tooltip: 'Search',
@@ -160,7 +160,7 @@ class _ProductScreen extends StatefulWidget {
 }
 
 class _ProductScreenState extends State<_ProductScreen> {
-  static const _swatches = [Color(0xFFFF7E70), Color(0xFF7261EB), Color(0xFFDBD8B3)];
+  static const _swatches = [Color(0xFF1A73E8), Color(0xFF1E8E3E), Color(0xFFF9AB00)];
   Color _color = _swatches.first;
   int? _size = 9;
   int _page = 0;
@@ -240,7 +240,7 @@ class _ProductScreenState extends State<_ProductScreen> {
               UiColorPicker(
                 value: _color,
                 colors: _swatches,
-                labels: const ['Coral', 'Violet', 'Sand'],
+                labels: const ['Blue', 'Green', 'Yellow'],
                 size: UiSize.lg,
                 spacing: UiSpace.sm,
                 onChanged: (v) => setState(() => _color = v),
@@ -278,8 +278,8 @@ class _CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<_CartScreen> {
   final _items = [
-    _CartItem('Air Runner 270', productImages[6], const Color(0xFFFF7E70), 'M', 150, 1),
-    _CartItem('Cozy hoodie', productImages[4], const Color(0xFF7261EB), 'M', 80, 2),
+    _CartItem('Air Runner 270', productImages[6], const Color(0xFF1A73E8), 'M', 150, 1),
+    _CartItem('Cozy hoodie', productImages[4], const Color(0xFF1E8E3E), 'M', 80, 2),
   ];
 
   int get _total => _items.fold(0, (sum, i) => sum + i.price * i.qty);

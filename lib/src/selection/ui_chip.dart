@@ -94,23 +94,19 @@ class UiChip extends StatelessWidget {
       builder: (context, state) {
         final highlight = state.hovered || state.pressed;
         final (Color bg, Color fg, Color border) = switch ((selected, variant)) {
-          (true, _) => (c.accent, c.onAccent, clear),
+          (true, _) => (c.accentSoft, c.onAccentSoft, clear),
           (false, UiChipVariant.outline) => (
-            highlight ? c.surfaceMuted : clear,
-            neutral ? (highlight ? c.text : c.gray(7)) : tone.onSoft,
+            highlight ? c.surfaceMuted : c.background,
+            neutral ? (highlight ? c.text : c.textMuted) : tone.onSoft,
             neutral ? (highlight ? c.textSubtle : c.borderStrong) : tone.color,
           ),
-          (false, UiChipVariant.soft) => (tone.soft, neutral ? c.text : tone.onSoft, clear),
+          (false, UiChipVariant.soft) => (
+            neutral ? (highlight ? c.surfaceMuted : c.surface) : tone.soft,
+            neutral ? c.text : tone.onSoft,
+            neutral ? c.border : clear,
+          ),
           (false, UiChipVariant.filled) => (tone.color, tone.onColor, clear),
         };
-        // The design's hover stroke: 4 px, inside the pill.
-        final ring = !highlight
-            ? null
-            : selected
-            ? c.accent.withValues(alpha: 0.5)
-            : variant == UiChipVariant.outline
-            ? null
-            : c.gray(5).withValues(alpha: 0.4);
         final duration = context.motion(UiMotion.fast);
 
         Widget? leading;
@@ -187,16 +183,10 @@ class UiChip extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: bg,
-                  borderRadius: UiRadius.all(UiRadius.full),
+                  borderRadius: UiRadius.all(UiRadius.sm),
                   border: Border.all(color: border),
                   boxShadow: _focusRing(c, state.focused),
                 ),
-                foregroundDecoration: ring == null
-                    ? null
-                    : BoxDecoration(
-                        borderRadius: UiRadius.all(UiRadius.full),
-                        border: Border.all(color: ring, width: 4),
-                      ),
                 child: content,
               ),
             ),

@@ -127,7 +127,7 @@ class UiStatCard extends StatelessWidget {
                   Container(
                     key: const ValueKey('ui-stat-delta'),
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(color: tone.soft, borderRadius: UiRadius.all(2)),
+                    decoration: BoxDecoration(color: tone.soft, borderRadius: UiRadius.all(UiRadius.sm)),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [

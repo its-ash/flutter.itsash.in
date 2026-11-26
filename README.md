@@ -4,7 +4,7 @@ A Flutter design system for every app in this workspace.
 
 - One import: `package:theme/theme.dart`.
 - **One light theme and one dark theme.** You can set a custom accent color, and the other colors stay the same.
-- The [Ash Theme](https://www.figma.com/design/CQKE8JPrRnnQXO7AKr9gh3/Ash-Theme) design (based on Lucent UI V4): a nine-step gray scale, translucent Overlay fills, Primary blue, pill controls, compact 36 px buttons and fields. Built-in Material widgets are styled to match.
+- The **Google UI (Material 3)** design (spec in [DESIGN.md](DESIGN.md)): Google Blue accent (`#1A73E8` / `#A8C7FA`), cool tonal surfaces (`#F0F4F9` / `#1E1F20`), Google Sans typography, tonal active indicator pills, 16 dp cards and FABs, and 28 dp dialogs and sheets. Built-in Material widgets are styled to match.
 - About 190 public `Ui*` APIs in 11 groups. Most widgets need only one to three arguments: `UiButton('Save', onPressed: save)`.
 
 See **[COMPONENTS.md](COMPONENTS.md)** for the full reference.

@@ -266,7 +266,7 @@ class _UiStatusPillState extends State<UiStatusPill> with TickerProviderStateMix
     return Container(
       height: height,
       padding: EdgeInsets.symmetric(horizontal: pad),
-      decoration: BoxDecoration(color: bg, borderRadius: UiRadius.all(2)),
+      decoration: BoxDecoration(color: bg, borderRadius: UiRadius.all(UiRadius.full)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -276,7 +276,7 @@ class _UiStatusPillState extends State<UiStatusPill> with TickerProviderStateMix
               widget.label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: font, fontWeight: FontWeight.w400, color: fg, height: 1.3),
+              style: TextStyle(fontSize: font, fontWeight: FontWeight.w500, color: fg, height: 1.3),
             ),
           ),
         ],
@@ -326,11 +326,11 @@ class UiTag extends StatelessWidget {
       border = colors.textSubtle;
     }
     return Container(
-      height: 20,
+      height: 22,
       padding: EdgeInsets.only(left: UiSpace.sm, right: onRemove == null ? UiSpace.sm : UiSpace.xxs),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: UiRadius.all(2),
+        borderRadius: UiRadius.all(UiRadius.sm),
         border: border == null ? null : Border.all(color: border),
       ),
       child: Row(

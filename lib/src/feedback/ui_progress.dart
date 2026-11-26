@@ -20,14 +20,14 @@ class UiProgressBar extends StatelessWidget {
   const UiProgressBar(
     this.value, {
     super.key,
-    this.status = UiStatus.neutral,
+    this.status = UiStatus.accent,
     this.label,
     this.showPercent = false,
-    this.height = 2,
+    this.height = 4,
   });
 
   /// Same as `UiProgressBar(null)`.
-  const UiProgressBar.indeterminate({super.key, this.status = UiStatus.neutral, this.label, this.height = 2})
+  const UiProgressBar.indeterminate({super.key, this.status = UiStatus.accent, this.label, this.height = 4})
     : value = null,
       showPercent = false;
 

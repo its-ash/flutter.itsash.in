@@ -1,3 +1,12 @@
+## 5.0.0
+
+Visual redesign to the **Google UI (Material 3)** design system (spec in `DESIGN.md`). No public API is removed; apps only need `flutter pub upgrade theme`.
+
+* Colors: Google Blue `#1A73E8` light / `#A8C7FA` dark accent, Google Material 3 neutral surfaces (`#FFFFFF` / `#F0F4F9` light, `#131314` / `#1E1F20` / `#282A2C` dark), `#DADCE0` hairlines, Google status palette (Green `#1E8E3E`, Yellow `#F9AB00`, Red `#D93025`, Blue `#1A73E8`), and Google chart series colors.
+* Type: **Google Sans** and **Google Sans Code** via `google_fonts`, Material 3 type ramp (weights 400 / 500).
+* Tokens: Material 3 radii `4 / 8 / 12 / 16 / 28 / full`, page padding 16, Google `#3C4043` elevation shadows.
+* Components: Material 3 tonal `accentSoft` active indicator pills in `UiBottomNav`, `UiNavRail`, `UiSidebar`, `UiDrawer`, `UiSegmentedControl`, `UiChip`, and `UiListTile`; 16 dp squircle `UiFab`; 8 dp chips; Google Blue primary tabs with 3 px indicator; Material 3 outlined-off `UiSwitch`; 2 px focused field border; rounded `UiStatusPill` and `UiTag`; 28 dp dialogs and sheets.
+
 ## 4.0.0
 
 Visual redesign to the **Nova** design system (spec in `DESIGN.md`). No public API is removed; apps only need `flutter pub upgrade theme`, but layouts get taller (48 px buttons and fields) and rounder.

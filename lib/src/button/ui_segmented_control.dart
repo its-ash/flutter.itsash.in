@@ -78,8 +78,9 @@ class UiSegmentedControl<T> extends StatelessWidget {
       height: height,
       padding: const EdgeInsets.all(inset),
       decoration: BoxDecoration(
-        color: c.gray(2),
+        color: c.surface,
         borderRadius: UiRadius.all(outerRadius),
+        border: Border.all(color: c.border),
       ),
       child: Stack(
         children: [
@@ -94,7 +95,7 @@ class UiSegmentedControl<T> extends StatelessWidget {
                   heightFactor: 1,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: enabled ? c.accent : c.surfaceMuted,
+                      color: enabled ? c.accentSoft : c.surfaceMuted,
                       borderRadius: UiRadius.all(innerRadius),
                     ),
                   ),
@@ -139,10 +140,10 @@ class _SegmentItem extends StatelessWidget {
         final fg = states.contains(WidgetState.disabled)
             ? c.gray(4)
             : selected
-            ? c.onAccent
+            ? c.onAccentSoft
             : states.contains(WidgetState.hovered)
             ? c.text
-            : c.gray(7);
+            : c.textMuted;
         final style = (context.text.labelLarge ?? const TextStyle()).copyWith(
           fontSize: _buttonFont(size),
           color: fg,

@@ -11,29 +11,28 @@ abstract final class UiSpace {
   static const double xxl = 32;
   static const double xxxl = 48;
 
-  /// Default horizontal page padding.
-  static const double page = 20;
+  /// Default horizontal page padding (Material 3 compact grid: 16 dp).
+  static const double page = 16;
 }
 
-/// Corner radius scale (Nova, see `DESIGN.md`). Soft and round: actions are
-/// pills, everything else uses one of these steps.
+/// Corner radius scale (Google UI / Material 3, see `DESIGN.md`).
 abstract final class UiRadius {
-  /// Checkboxes, small tags, badges.
-  static const double xs = 6;
+  /// Checkboxes, small tags.
+  static const double xs = 4;
 
-  /// Tooltips, menu rows, size tiles in a dense grid.
-  static const double sm = 10;
+  /// Chips, tooltips, menu rows, tags.
+  static const double sm = 8;
 
-  /// Fields, option tiles, image thumbnails, list rows.
-  static const double md = 14;
+  /// Fields, option tiles, image thumbnails, menus.
+  static const double md = 12;
 
-  /// Cards, promo banners, image tiles, list groups.
-  static const double lg = 24;
+  /// Cards, FABs, promo cards, banners, list groups.
+  static const double lg = 16;
 
-  /// Sheets, dialogs, full-bleed panels.
-  static const double xl = 32;
+  /// Sheets, dialogs, full-bleed panels (Material 3 28 dp).
+  static const double xl = 28;
 
-  /// Pills: buttons, chips, segmented controls, steppers, avatars.
+  /// Pills: buttons, nav indicators, segmented controls, steppers, avatars.
   static const double full = 999;
 
   static BorderRadius all(double r) => BorderRadius.all(Radius.circular(r));
@@ -56,34 +55,33 @@ abstract final class UiMotion {
       MediaQuery.maybeDisableAnimationsOf(context) ?? false ? Duration.zero : d;
 }
 
-/// The three shadow levels of the design. Each is a tight shadow plus a wide,
-/// soft one tinted with the violet-gray ink; both are stronger in dark mode.
+/// Google Material elevation shadows (key + ambient layers using Google's
+/// neutral #3C4043 shadow tint in light mode).
 abstract final class UiShadows {
-  static Color _s1(Brightness b) => b == Brightness.dark ? const Color(0x80000000) : const Color(0x1F2E2A4D);
-  static Color _s2(Brightness b) => b == Brightness.dark ? const Color(0x4D000000) : const Color(0x0F2E2A4D);
+  static Color _s1(Brightness b) => b == Brightness.dark ? const Color(0x66000000) : const Color(0x263C4043);
+  static Color _s2(Brightness b) => b == Brightness.dark ? const Color(0x3D000000) : const Color(0x143C4043);
 
-  /// Level 1: slider thumbs, small raised controls.
+  /// Level 1: slider thumbs, raised chips, small floating controls.
   static List<BoxShadow> sm(Brightness b) => [
-    BoxShadow(color: _s2(b), blurRadius: 4, offset: const Offset(0, 2)),
-    BoxShadow(color: _s1(b), blurRadius: 9, offset: const Offset(0, 3)),
+    BoxShadow(color: _s1(b), blurRadius: 2, offset: const Offset(0, 1)),
+    BoxShadow(color: _s2(b), blurRadius: 3, spreadRadius: 1, offset: const Offset(0, 1)),
   ];
 
-  /// Level 2: menus, popovers, toasts.
+  /// Level 2: FABs, menus, popovers, toasts, elevated cards.
   static List<BoxShadow> md(Brightness b) => [
-    BoxShadow(color: _s2(b), blurRadius: 7, offset: const Offset(0, 4)),
-    BoxShadow(color: _s1(b), blurRadius: 24, offset: const Offset(0, 8)),
+    BoxShadow(color: _s1(b), blurRadius: 4, offset: const Offset(0, 2)),
+    BoxShadow(color: _s2(b), blurRadius: 8, spreadRadius: 2, offset: const Offset(0, 4)),
   ];
 
-  /// Level 3: dialogs and sheets.
+  /// Level 3: dialogs and modal sheets.
   static List<BoxShadow> lg(Brightness b) => [
-    BoxShadow(color: _s2(b), blurRadius: 32, offset: const Offset(0, 16)),
     BoxShadow(color: _s1(b), blurRadius: 8, offset: const Offset(0, 4)),
+    BoxShadow(color: _s2(b), blurRadius: 18, spreadRadius: 4, offset: const Offset(0, 8)),
   ];
 
-  /// Hover / focus ring drawn around buttons, controls and fields: a 4 px
-  /// outer ring of [color] at 50% (the design's 4 px stroke).
+  /// Focus ring drawn around keyboard-focused controls.
   static List<BoxShadow> ring(Color color) => [
-    BoxShadow(color: color.withValues(alpha: color.a * 0.5), spreadRadius: 4),
+    BoxShadow(color: color.withValues(alpha: color.a * 0.35), spreadRadius: 3),
   ];
 }
 

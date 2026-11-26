@@ -74,13 +74,14 @@ class UiBottomNav extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: c.surfaceRaised,
-                borderRadius: UiRadius.all(UiRadius.md),
+                borderRadius: UiRadius.all(UiRadius.xl),
+                border: Border.all(color: c.border),
                 boxShadow: context.shadowMd,
               ),
               child: Material(
                 type: MaterialType.transparency,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: UiSpace.xs),
+                  padding: const EdgeInsets.symmetric(horizontal: UiSpace.sm),
                   child: row,
                 ),
               ),
@@ -91,7 +92,7 @@ class UiBottomNav extends StatelessWidget {
     } else {
       bar = DecoratedBox(
         decoration: BoxDecoration(
-          color: c.background,
+          color: c.surface,
           border: Border(top: BorderSide(color: c.border)),
         ),
         child: Material(
@@ -119,27 +120,32 @@ class _BottomNavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final enabled = onTap != null;
-    // No indicator pill: the selected item is Primary, the rest gray-5.
+    // Material 3 active indicator pill: accentSoft pill behind the active icon.
     final iconColor = !enabled
         ? c.textDisabled
         : selected
-        ? c.accent
-        : c.textSubtle;
-    final labelColor = iconColor;
-    const pillColor = Colors.transparent;
+        ? c.onAccentSoft
+        : c.textMuted;
+    final labelColor = !enabled
+        ? c.textDisabled
+        : selected
+        ? c.text
+        : c.textMuted;
+    final pillColor = selected && enabled ? c.accentSoft : Colors.transparent;
     final d = context.motion(UiMotion.normal);
 
     Widget content = LayoutBuilder(
       builder: (context, box) {
         final maxPill = math.max(32.0, box.maxWidth - UiSpace.sm);
+        final pillWidth = selected ? math.min(64.0, maxPill) : math.min(32.0, maxPill);
         return Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             AnimatedContainer(
               duration: d,
               curve: UiMotion.emphasized,
-              width: math.min(32.0, maxPill),
-              height: 28,
+              width: pillWidth,
+              height: 30,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: pillColor, borderRadius: UiRadius.all(UiRadius.full)),
               child: item.buildIcon(context, selected: selected, color: iconColor, size: 22),
@@ -153,7 +159,7 @@ class _BottomNavItem extends StatelessWidget {
                   style: context.text.labelSmall!.copyWith(
                     color: labelColor,
                     letterSpacing: 0,
-                    fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                    fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                   ),
                   child: Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center),
                 ),

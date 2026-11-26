@@ -126,19 +126,18 @@ class UiListTile extends StatelessWidget {
     final text = context.text;
     final divider = DisplayDividerScope.of(context);
 
-    // Figma "menu item list": regular 14 title, 12 gray-5 captions, gray-5
-    // value and 16 px chevron; solid Primary row when selected.
+    // Google Material 3 list row: accentSoft highlight when selected.
     final titleColor = !enabled
         ? colors.textDisabled
         : selected
-        ? colors.onAccent
+        ? colors.onAccentSoft
         : destructive
         ? colors.danger
         : colors.text;
     final mutedColor = !enabled
         ? colors.textDisabled
         : selected
-        ? colors.onAccent.withValues(alpha: 0.8)
+        ? colors.onAccentSoft.withValues(alpha: 0.8)
         : colors.textSubtle;
     final iconSize = dense ? 24.0 : 28.0;
 
@@ -235,7 +234,7 @@ class UiListTile extends StatelessWidget {
     final interactive = enabled && (onTap != null || onLongPress != null);
     row = Material(
       type: selected ? MaterialType.canvas : MaterialType.transparency,
-      color: selected ? colors.accent : null,
+      color: selected ? colors.accentSoft : null,
       child: InkWell(onTap: interactive ? onTap : null, onLongPress: interactive ? onLongPress : null, child: row),
     );
 
@@ -406,7 +405,7 @@ class _GroupHeader extends StatelessWidget {
         text,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: context.text.labelLarge?.copyWith(color: context.colors.text),
+        style: context.text.labelLarge?.copyWith(color: context.colors.accent),
       ),
     );
   }

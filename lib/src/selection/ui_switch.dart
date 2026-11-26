@@ -43,10 +43,11 @@ class UiSwitch extends StatelessWidget {
 class _SwitchTrack extends StatelessWidget {
   const _SwitchTrack({required this.value, required this.state});
 
-  static const double width = 46;
+  static const double width = 48;
   static const double height = 28;
   static const double _pad = 3;
-  static const double _thumb = height - _pad * 2;
+  static const double _thumbOn = height - _pad * 2;
+  static const double _thumbOff = 16;
 
   final bool value;
   final _Interaction state;
@@ -54,36 +55,41 @@ class _SwitchTrack extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final thumbColor = c.isDark ? c.text : c.background;
-    final off = state.hovered ? c.gray(4) : c.gray(3);
+    final off = state.hovered ? c.gray(3) : c.surface;
+    final offBorder = state.hovered ? c.textMuted : c.borderStrong;
     return TweenAnimationBuilder<double>(
       tween: Tween(end: value ? 1 : 0),
       duration: context.motion(UiMotion.normal),
       curve: UiMotion.standard,
-      builder: (context, t, _) => Container(
-        width: width,
-        height: height,
-        padding: const EdgeInsets.all(_pad),
-        decoration: BoxDecoration(
-          color: Color.lerp(off, c.accent, t),
-          borderRadius: UiRadius.all(UiRadius.full),
-          boxShadow: _focusRing(c, state.focused),
-        ),
-        child: Align(
-          alignment: AlignmentDirectional(-1 + 2 * t, 0),
-          child: AnimatedContainer(
-            duration: context.motion(UiMotion.fast),
-            curve: UiMotion.standard,
-            width: state.pressed ? _thumb + 4 : _thumb,
-            height: _thumb,
-            decoration: BoxDecoration(
-              color: thumbColor,
-              borderRadius: UiRadius.all(UiRadius.full),
-              boxShadow: context.shadowSm,
+      builder: (context, t, _) {
+        final thumbSize = _thumbOff + (_thumbOn - _thumbOff) * t;
+        final thumbColor = Color.lerp(c.borderStrong, c.onAccent, t)!;
+        return Container(
+          width: width,
+          height: height,
+          padding: const EdgeInsets.all(_pad),
+          decoration: BoxDecoration(
+            color: Color.lerp(off, c.accent, t),
+            borderRadius: UiRadius.all(UiRadius.full),
+            border: Border.all(color: Color.lerp(offBorder, c.accent, t)!, width: 1.5),
+            boxShadow: _focusRing(c, state.focused),
+          ),
+          child: Align(
+            alignment: AlignmentDirectional(-1 + 2 * t, 0),
+            child: AnimatedContainer(
+              duration: context.motion(UiMotion.fast),
+              curve: UiMotion.standard,
+              width: state.pressed ? thumbSize + 3 : thumbSize,
+              height: thumbSize,
+              decoration: BoxDecoration(
+                color: thumbColor,
+                borderRadius: UiRadius.all(UiRadius.full),
+                boxShadow: t > 0.5 ? context.shadowSm : null,
+              ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

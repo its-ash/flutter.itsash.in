@@ -8,7 +8,7 @@ Design system for every app in this workspace: **one light theme, one dark theme
 - `lib/src/<group>/` — one folder per component group, with a `<group>.dart` barrel that exports its public files.
 - `doc/components/<group>.md` — reference for each group. `COMPONENTS.md` is the index.
 - `test/<group>_test.dart` — widget tests. `test/flutter_test_config.dart` turns off Google Fonts.
-- `DESIGN.md` — the Nova design spec (colors, type, radius, sizes per component). Change it before the tokens.
+- `DESIGN.md` — the Google UI (Material 3) design spec (colors, type, radius, sizes per component). Change it before the tokens.
 - `example/` — gallery app: `make android` (install on the phone), `make run-macos`. Showcase and Sizes tabs show the whole design.
 
 ## Component conventions (follow for every widget)
@@ -17,7 +17,7 @@ Design system for every app in this workspace: **one light theme, one dark theme
 - **Never hardcode colors.** Read `context.colors` (`UiColors`) and `context.text` (`TextTheme`). Status colors come from `context.colors.tone(UiStatus.x)` → `color`, `onColor`, `soft`, `onSoft`.
 - Use tokens: `UiSpace.*` for spacing, `UiRadius.*` for corners, `UiMotion.*` for durations/curves (wrap with `context.motion(d)` to honor reduced motion), `context.shadowSm/Md/Lg` for shadows.
 - Sizes use `UiSize` (`sm`/`md`/`lg`; `.height`, `.iconSize`, `.fontSize`, `.padding`). Default is `md`.
-- Look (Nova, see `DESIGN.md`): buttons and controls are pills, icon buttons circles; soft Overlay fills for chips/tiles, but text fields are outline only (page-colored fill, `fieldFill`/`fieldBorder` in `input/field_style.dart`); radius fields/tiles `UiRadius.md` (14), cards `UiRadius.lg` (24), sheets/dialogs `UiRadius.xl` (32); solid accent for selected controls, `accentSoft` for selected rows; no Material elevation tint.
+- Look (Google UI / Material 3, see `DESIGN.md`): pill buttons, circular icon buttons, 16 dp squircle FABs; 8 dp chips and tonal `accentSoft` active indicators for navigation, chips, segments, and selected rows; outlined 12 dp text fields (2 px accent focus border); radius `UiRadius.md` (12) for fields/tiles, `UiRadius.lg` (16) for cards/list groups, `UiRadius.xl` (28) for sheets/dialogs; clean Google `#3C4043` elevation shadows.
 - Must look right in both light and dark mode. Only use palette colors, never `Colors.white/black` except for scrims over images/video.
 - A null callback (`onPressed`, `onChanged`, `onTap`) means disabled; show disabled styling (`textDisabled`, reduced opacity).
 - Simple API: the most common use takes 1–3 arguments, e.g. `UiButton('Save', onPressed: save)`. Main content is a positional argument.

@@ -129,7 +129,7 @@ class _UiTabsState extends State<UiTabs> with TickerProviderStateMixin {
     final regular = label.copyWith(fontWeight: FontWeight.w400);
     final onTap = widget.onChanged;
 
-    final double tabHeight = variant == UiTabsVariant.underline ? 36 : 28;
+    final double tabHeight = variant == UiTabsVariant.underline ? 44 : 34;
     final children = [
       for (final t in tabs)
         Tab(
@@ -148,25 +148,25 @@ class _UiTabsState extends State<UiTabs> with TickerProviderStateMixin {
           onTap: onTap,
           isScrollable: scrollable,
           tabAlignment: align,
-          // Figma "tab": regular labels, active = foreground with a 1 px bar,
-          // rest gray-5 over a 1 px gray-3 rule.
-          indicator: UnderlineTabIndicator(borderSide: BorderSide(color: enabled ? c.text : c.textDisabled, width: 1)),
-          indicatorSize: TabBarIndicatorSize.tab,
+          // Google Material 3 primary tabs: accent label + 3 px rounded indicator pill.
+          indicator: UnderlineTabIndicator(
+            borderSide: BorderSide(color: enabled ? c.accent : c.textDisabled, width: 3),
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(3)),
+          ),
+          indicatorSize: TabBarIndicatorSize.label,
           indicatorAnimation: TabIndicatorAnimation.linear,
-          labelColor: enabled ? c.text : c.textDisabled,
-          unselectedLabelColor: enabled ? c.textSubtle : c.textDisabled,
-          labelStyle: regular,
+          labelColor: enabled ? c.accent : c.textDisabled,
+          unselectedLabelColor: enabled ? c.textMuted : c.textDisabled,
+          labelStyle: label,
           unselectedLabelStyle: regular,
-          dividerColor: c.gray(3),
+          dividerColor: c.border,
           dividerHeight: 1,
-          labelPadding: const EdgeInsets.symmetric(horizontal: UiSpace.sm),
+          labelPadding: const EdgeInsets.symmetric(horizontal: UiSpace.md),
           splashBorderRadius: UiRadius.all(UiRadius.sm),
         );
       case UiTabsVariant.pill:
       case UiTabsVariant.segment:
-        // Figma "segmented control": gray-2 pill track, 2 px inset, the
-        // selected segment a Primary pill with a bold label. Both variants
-        // share it; `segment` stays full width (not scrollable).
+        // Google Material 3 segmented track: tonal surface track, accentSoft active pill.
         const outer = UiRadius.full;
         const inner = UiRadius.full;
         final Color thumb;
@@ -175,11 +175,15 @@ class _UiTabsState extends State<UiTabs> with TickerProviderStateMixin {
           thumb = c.gray(3);
           selectedText = c.textDisabled;
         } else {
-          thumb = c.accent;
-          selectedText = c.onAccent;
+          thumb = c.accentSoft;
+          selectedText = c.onAccentSoft;
         }
         bar = DecoratedBox(
-          decoration: BoxDecoration(color: c.gray(2), borderRadius: UiRadius.all(outer)),
+          decoration: BoxDecoration(
+            color: c.surface,
+            borderRadius: UiRadius.all(outer),
+            border: Border.all(color: c.border),
+          ),
           child: Padding(
             padding: const EdgeInsets.all(UiSpace.xxs),
             child: TabBar(
@@ -191,7 +195,7 @@ class _UiTabsState extends State<UiTabs> with TickerProviderStateMixin {
               indicator: BoxDecoration(color: thumb, borderRadius: UiRadius.all(inner)),
               indicatorSize: TabBarIndicatorSize.tab,
               labelColor: selectedText,
-              unselectedLabelColor: enabled ? c.gray(7) : c.textDisabled,
+              unselectedLabelColor: enabled ? c.textMuted : c.textDisabled,
               labelStyle: label,
               unselectedLabelStyle: regular,
               dividerHeight: 0,

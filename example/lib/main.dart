@@ -17,19 +17,19 @@ import 'pages/sizes_page.dart';
 
 void main() => runApp(const GalleryApp());
 
-/// The design system's default accent (Primary coral).
+/// The design system's default accent (Google Blue).
 final Color defaultAccent = UiColors.light().accent;
 
 /// Accent choices for the theme settings sheet. The first one is the default.
 final galleryAccents = <Color>[
   defaultAccent,
-  const Color(0xFF7261EB), // Nova violet
-  const Color(0xFF3F88E4), // the old Ash blue
-  Colors.teal,
-  Colors.pink,
-  Colors.orange,
-  Colors.green,
-  const Color(0xFFD1A300),
+  const Color(0xFF1E8E3E), // Google Green
+  const Color(0xFFD93025), // Google Red
+  const Color(0xFFF9AB00), // Google Yellow
+  const Color(0xFF00897B), // Teal
+  const Color(0xFF9334E6), // Purple
+  const Color(0xFFE52592), // Pink
+  const Color(0xFF5F6368), // Slate
 ];
 
 class GalleryApp extends StatefulWidget {
@@ -110,7 +110,7 @@ class _GalleryHomeState extends State<GalleryHome> {
     );
     final appBar = UiAppBar(
       title: _destinations[_index].item.label,
-      subtitle: 'theme 4 · Nova',
+      subtitle: 'theme 5 · Google UI',
       border: true,
       actions: const [_ThemeActions()],
     );
@@ -123,7 +123,7 @@ class _GalleryHomeState extends State<GalleryHome> {
         body: content,
         sidebarCollapsible: true,
         header: Text('Theme gallery', style: context.text.titleLarge),
-        footer: const UiStatusPill('v4', status: UiStatus.accent),
+        footer: const UiStatusPill('v5', status: UiStatus.accent),
       );
     }
     return Scaffold(
@@ -187,7 +187,7 @@ class _ThemeActions extends StatelessWidget {
             UiColorPicker(
               value: theme.accent ?? defaultAccent,
               colors: galleryAccents,
-              labels: const ['Coral', 'Violet', 'Blue', 'Teal', 'Pink', 'Orange', 'Green', 'Yellow'],
+              labels: const ['Google Blue', 'Green', 'Red', 'Yellow', 'Teal', 'Purple', 'Pink', 'Slate'],
               onChanged: (c) => theme.accent = c == defaultAccent ? null : c,
             ),
           ],

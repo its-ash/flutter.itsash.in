@@ -31,9 +31,9 @@ enum UiTextSize {
 /// ```
 class UiThemeController extends ChangeNotifier {
   UiThemeController({ThemeMode mode = ThemeMode.light, Color? accent, UiTextSize textSize = UiTextSize.normal})
-      : _mode = mode,
-        _accent = accent,
-        _textSize = textSize;
+    : _mode = mode,
+      _accent = accent,
+      _textSize = textSize;
 
   ThemeMode _mode;
   Color? _accent;
@@ -114,8 +114,7 @@ abstract final class UiAppearance {
 }
 
 class _UiThemeScope extends InheritedNotifier<UiThemeController> {
-  const _UiThemeScope({required UiThemeController controller, required super.child})
-      : super(notifier: controller);
+  const _UiThemeScope({required UiThemeController controller, required super.child}) : super(notifier: controller);
 }
 
 /// `MaterialApp` with the design system's light and dark themes applied.
@@ -159,11 +158,11 @@ class UiApp extends StatefulWidget {
     this.supportedLocales = const [Locale('en', 'US')],
     this.builder,
     this.debugShowCheckedModeBanner = false,
-  })  : home = null,
-        routes = const {},
-        onGenerateRoute = null,
-        navigatorKey = null,
-        navigatorObservers = const [];
+  }) : home = null,
+       routes = const {},
+       onGenerateRoute = null,
+       navigatorKey = null,
+       navigatorObservers = const [];
 
   final String title;
   final Widget? home;
@@ -177,10 +176,10 @@ class UiApp extends StatefulWidget {
   /// mode saved by the user ([UiAppearance]) overrides it.
   final ThemeMode? themeMode;
 
-  /// Brand color. Defaults to the design system's indigo.
+  /// Brand color. Defaults to Google Blue.
   final Color? accent;
 
-  /// Bundled font family. Defaults to Inter via Google Fonts.
+  /// Bundled font family. Defaults to Google Sans via Google Fonts.
   final String? fontFamily;
 
   final Map<String, WidgetBuilder> routes;
@@ -202,7 +201,8 @@ class _UiAppState extends State<UiApp> {
   UiThemeController? _own;
 
   UiThemeController get _controller =>
-      widget.controller ?? (_own ??= UiThemeController(mode: widget.themeMode ?? ThemeMode.light, accent: widget.accent));
+      widget.controller ??
+      (_own ??= UiThemeController(mode: widget.themeMode ?? ThemeMode.light, accent: widget.accent));
 
   @override
   void initState() {
@@ -222,7 +222,10 @@ class _UiAppState extends State<UiApp> {
     Widget? out = child;
     if (size != UiTextSize.normal && out != null) {
       final mq = MediaQuery.of(context);
-      out = MediaQuery(data: mq.copyWith(textScaler: _TimesTextScaler(mq.textScaler, size.factor)), child: out);
+      out = MediaQuery(
+        data: mq.copyWith(textScaler: _TimesTextScaler(mq.textScaler, size.factor)),
+        child: out,
+      );
     }
     final b = widget.builder;
     return b == null ? (out ?? const SizedBox.shrink()) : b(context, out);

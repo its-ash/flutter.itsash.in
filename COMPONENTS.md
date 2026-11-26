@@ -8,7 +8,7 @@ import 'package:theme/theme.dart';
 
 There is one light theme and one dark theme. You can set a custom accent. All public names start with `Ui`. Each widget reads its colors, type and radius from the theme, and each one works in light and dark mode.
 
-The look is the **Nova** design system, specified in [DESIGN.md](DESIGN.md): coral accent `#FF7E70`, a violet-tinted gray scale, a translucent Overlay fill for chips and tiles, outline-only text fields, the Outfit font, 48 px pill buttons and round icon buttons, 24 px card radius, and soft shadows. Values are in [DESIGN.md](DESIGN.md) and [foundation.md](doc/components/foundation.md). Change DESIGN.md first, then the tokens in `lib/src/foundation/`, then check it in the gallery (`example/`, Showcase and Sizes tabs).
+The look is the **Google UI (Material 3)** design system, specified in [DESIGN.md](DESIGN.md): Google Blue accent `#1A73E8` (`#A8C7FA` in dark), cool tonal surfaces (`#F0F4F9` / `#1E1F20`), Google Sans typography, tonal active indicator pills for navigation and chips, 12 dp outlined text fields, 16 dp cards and FABs, and 28 dp dialogs and sheets. Values are in [DESIGN.md](DESIGN.md) and [foundation.md](doc/components/foundation.md). Change DESIGN.md first, then the tokens in `lib/src/foundation/`, then check it in the gallery (`example/`, Showcase and Sizes tabs).
 
 | Group | Source | Main widgets | Reference |
 |---|---|---|---|

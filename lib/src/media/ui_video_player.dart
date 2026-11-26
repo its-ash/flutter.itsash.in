@@ -644,10 +644,7 @@ class UiVideoThumbnail extends StatelessWidget {
                 child: Opacity(
                   opacity: enabled ? 1 : 0.5,
                   child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.45),
-                      shape: BoxShape.circle,
-                    ),
+                    decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45), shape: BoxShape.circle),
                     child: const Padding(
                       padding: EdgeInsets.all(UiSpace.md),
                       child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 28),

@@ -51,31 +51,29 @@ class UiColors extends ThemeExtension<UiColors> {
     required this.chart,
   });
 
-  /// Default accent ("Primary", coral). See `DESIGN.md`.
-  static const Color defaultAccentLight = Color(0xFFFF7E70);
+  /// Default accent (Google Blue). See `DESIGN.md`.
+  static const Color defaultAccentLight = Color(0xFF1A73E8);
 
-  /// Dark-mode default accent: the same coral, a touch lighter so it keeps
-  /// contrast on the dark background.
-  static const Color defaultAccentDark = Color(0xFFFF8F83);
+  /// Dark-mode default accent (Google Material 3 dark primary blue).
+  static const Color defaultAccentDark = Color(0xFFA8C7FA);
 
-  /// Light "Overlay" fill: a violet-gray at 10%. Translucent, so it reads the
-  /// same on the background, a card or a dialog (#F0EFF7 on white).
-  static const Color overlay = Color(0x1A6B5FB0);
+  /// Light neutral state overlay: Google ink at 8%, blending to ~#F0F1F2 on white.
+  static const Color overlay = Color(0x141F1F1F);
 
-  /// Dark "Overlay" fill: a lavender white at 10%.
-  static const Color overlayDark = Color(0x1AC9C2FF);
+  /// Dark neutral state overlay: light neutral ink at 10%.
+  static const Color overlayDark = Color(0x1AE3E3E3);
 
-  /// Violet-tinted gray scale, steps 1..9 (light mode). 1 is the background,
-  /// 9 the foreground.
+  /// Google neutral surface & ink scale, steps 1..9 (light mode). 1 is the
+  /// background, 9 the foreground.
   static const List<Color> grayLight = [
-    Color(0xFFFFFFFF), Color(0xFFF7F6FB), Color(0xFFECEBF2), Color(0xFFD9D7E3), Color(0xFFB3B0C2), //
-    Color(0xFF8C899E), Color(0xFF5E5B70), Color(0xFF2E2C3A), Color(0xFF121216),
+    Color(0xFFFFFFFF), Color(0xFFF0F4F9), Color(0xFFE1E6EE), Color(0xFFC4C7C5), Color(0xFF8E918F), //
+    Color(0xFF5F6368), Color(0xFF444746), Color(0xFF303134), Color(0xFF1F1F1F),
   ];
 
-  /// Gray scale steps 1..9 in dark mode.
+  /// Google Material 3 dark surface & ink scale, steps 1..9.
   static const List<Color> grayDark = [
-    Color(0xFF0E0E12), Color(0xFF18171F), Color(0xFF26252F), Color(0xFF383646), Color(0xFF5A5770), //
-    Color(0xFF8C899E), Color(0xFFB9B6C8), Color(0xFFE4E2EE), Color(0xFFF7F6FB),
+    Color(0xFF131314), Color(0xFF1E1F20), Color(0xFF282A2C), Color(0xFF444746), Color(0xFF5F6368), //
+    Color(0xFF9AA0A6), Color(0xFFC4C7C5), Color(0xFFE3E3E3), Color(0xFFF1F3F4),
   ];
 
   /// The light palette. Pass [accent] to use a custom brand color.
@@ -88,46 +86,46 @@ class UiColors extends ThemeExtension<UiColors> {
       surface: g[1],
       surfaceMuted: overlay,
       surfaceRaised: g[0],
-      surfaceInverse: const Color(0xFF161616),
+      surfaceInverse: const Color(0xFF303134),
       onSurfaceInverse: g[0],
-      border: g[2],
-      borderStrong: g[3],
+      border: const Color(0xFFDADCE0),
+      borderStrong: const Color(0xFF8E918F),
       text: g[8],
       textMuted: g[6],
       textSubtle: g[5],
       textDisabled: g[4],
       accent: a,
       onAccent: _on(a),
-      accentSoft: a.withValues(alpha: 0.12),
-      onAccentSoft: _shade(a, maxLightness: 0.45),
-      success: const Color(0xFF17B26A),
+      accentSoft: a.withValues(alpha: 0.14),
+      onAccentSoft: _shade(a, maxLightness: 0.36),
+      success: const Color(0xFF1E8E3E),
       onSuccess: Colors.white,
-      successSoft: const Color(0x1F17B26A),
-      onSuccessSoft: const Color(0xFF067647),
-      warning: const Color(0xFFF2B705),
+      successSoft: const Color(0x1F1E8E3E),
+      onSuccessSoft: const Color(0xFF137333),
+      warning: const Color(0xFFF9AB00),
       onWarning: g[8],
-      warningSoft: const Color(0x2EF2B705),
-      onWarningSoft: const Color(0xFF8A6500),
-      danger: const Color(0xFFE5484D),
+      warningSoft: const Color(0x29F9AB00),
+      onWarningSoft: const Color(0xFFB06000),
+      danger: const Color(0xFFD93025),
       onDanger: Colors.white,
-      dangerSoft: const Color(0x17E5484D),
-      onDangerSoft: const Color(0xFFD12F35),
-      info: const Color(0xFF3B82F6),
+      dangerSoft: const Color(0x1AD93025),
+      onDangerSoft: const Color(0xFFB3261E),
+      info: const Color(0xFF1A73E8),
       onInfo: Colors.white,
-      infoSoft: const Color(0x1A3B82F6),
-      onInfoSoft: const Color(0xFF1D5BC6),
-      scrim: const Color(0x66121216),
+      infoSoft: const Color(0x1A1A73E8),
+      onInfoSoft: const Color(0xFF174EA6),
+      scrim: const Color(0x661F1F1F),
       shimmerBase: g[1],
       shimmerHighlight: g[0],
       chart: [
         a,
-        const Color(0xFF2BC9A0),
-        const Color(0xFFF5A524),
-        const Color(0xFFE5484D),
-        const Color(0xFF3B82F6),
-        const Color(0xFFD65DB1),
-        const Color(0xFF8BC34A),
-        const Color(0xFF5E5B70),
+        const Color(0xFF1E8E3E),
+        const Color(0xFFF9AB00),
+        const Color(0xFFD93025),
+        const Color(0xFF12B5CB),
+        const Color(0xFF9334E6),
+        const Color(0xFFE52592),
+        const Color(0xFF5F6368),
       ],
     );
   }
@@ -136,53 +134,53 @@ class UiColors extends ThemeExtension<UiColors> {
   /// lightened when needed so it stays readable on dark surfaces.
   factory UiColors.dark({Color? accent}) {
     const g = grayDark;
-    final a = accent == null ? defaultAccentDark : _tint(accent, minLightness: 0.6);
+    final a = accent == null ? defaultAccentDark : _tint(accent, minLightness: 0.65);
     return UiColors(
       brightness: Brightness.dark,
       background: g[0],
       surface: g[1],
       surfaceMuted: overlayDark,
-      surfaceRaised: const Color(0xFF201F29),
-      surfaceInverse: g[8],
-      onSurfaceInverse: g[0],
-      border: g[2],
-      borderStrong: g[3],
+      surfaceRaised: const Color(0xFF282A2C),
+      surfaceInverse: g[7],
+      onSurfaceInverse: const Color(0xFF1F1F1F),
+      border: const Color(0xFF333537),
+      borderStrong: const Color(0xFF8E918F),
       text: g[8],
       textMuted: g[6],
       textSubtle: g[5],
       textDisabled: g[4],
       accent: a,
       onAccent: _on(a),
-      accentSoft: a.withValues(alpha: 0.2),
-      onAccentSoft: _tint(a, minLightness: 0.8),
-      success: const Color(0xFF3CCB8A),
+      accentSoft: a.withValues(alpha: 0.22),
+      onAccentSoft: _tint(a, minLightness: 0.84),
+      success: const Color(0xFF81C995),
       onSuccess: g[0],
-      successSoft: const Color(0x333CCB8A),
-      onSuccessSoft: const Color(0xFF75E0AE),
-      warning: const Color(0xFFF5C330),
+      successSoft: const Color(0x3381C995),
+      onSuccessSoft: const Color(0xFFA8DAB5),
+      warning: const Color(0xFFFDD663),
       onWarning: g[0],
-      warningSoft: const Color(0x33F5C330),
-      onWarningSoft: const Color(0xFFF8D574),
-      danger: const Color(0xFFF0656A),
+      warningSoft: const Color(0x33FDD663),
+      onWarningSoft: const Color(0xFFFDE293),
+      danger: const Color(0xFFF28B82),
       onDanger: g[0],
-      dangerSoft: const Color(0x33F0656A),
-      onDangerSoft: const Color(0xFFF79A9D),
-      info: const Color(0xFF60A0FA),
+      dangerSoft: const Color(0x33F28B82),
+      onDangerSoft: const Color(0xFFF6AEA9),
+      info: const Color(0xFF8AB4F8),
       onInfo: g[0],
-      infoSoft: const Color(0x3360A0FA),
-      onInfoSoft: const Color(0xFF9CC4FC),
+      infoSoft: const Color(0x338AB4F8),
+      onInfoSoft: const Color(0xFFAECBFA),
       scrim: const Color(0x99000000),
       shimmerBase: g[1],
       shimmerHighlight: g[2],
       chart: [
         a,
-        const Color(0xFF4FD8B4),
-        const Color(0xFFF7B955),
-        const Color(0xFFF0656A),
-        const Color(0xFF60A0FA),
-        const Color(0xFFE283C8),
-        const Color(0xFFA5D46F),
-        const Color(0xFFB9B6C8),
+        const Color(0xFF81C995),
+        const Color(0xFFFDD663),
+        const Color(0xFFF28B82),
+        const Color(0xFF78D9EC),
+        const Color(0xFFC58AF9),
+        const Color(0xFFFF8BCB),
+        const Color(0xFF9AA0A6),
       ],
     );
   }
@@ -338,9 +336,9 @@ class UiColors extends ThemeExtension<UiColors> {
     );
   }
 
-  // White on mid-tone accents (coral, violet, blue); near-black only on
-  // really light ones (yellow, mint).
-  static Color _on(Color c) => c.computeLuminance() > 0.45 ? const Color(0xFF121216) : Colors.white;
+  // White on mid-tone accents (Google Blue, green, red); dark ink on light
+  // accents (dark-mode sky blue, yellow, mint).
+  static Color _on(Color c) => c.computeLuminance() > 0.45 ? const Color(0xFF1F1F1F) : Colors.white;
 
   static Color _shade(Color c, {required double maxLightness}) {
     final hsl = HSLColor.fromColor(c);

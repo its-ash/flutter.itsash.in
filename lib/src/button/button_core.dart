@@ -23,19 +23,24 @@ typedef _PaletteResolver = _Palette Function(UiColors c, Set<WidgetState> states
 
 bool _highlighted(Set<WidgetState> s) => s.contains(WidgetState.hovered) || s.contains(WidgetState.focused);
 
-/// Applies hover (ring + strong label) and press (slight tint) to [base].
+/// Applies Material 3 hover/press state layer and keyboard focus ring to [base].
 _Palette _interactive(UiColors c, _Palette base, Set<WidgetState> states, {bool strongOnHover = true}) {
-  final highlight = _highlighted(states);
+  final hovered = states.contains(WidgetState.hovered);
+  final focused = states.contains(WidgetState.focused);
   final pressed = states.contains(WidgetState.pressed);
-  if (!highlight && !pressed) return _Palette(base.bg, base.fg, border: base.border, bold: base.bold);
-  final bg = pressed
-      ? Color.alphaBlend(base.fg.withValues(alpha: 0.12), base.bg == Colors.transparent ? c.surfaceMuted : base.bg)
+  if (!hovered && !focused && !pressed) return _Palette(base.bg, base.fg, border: base.border, bold: base.bold);
+  final layerAlpha = pressed ? 0.12 : 0.08;
+  final bg = (pressed || hovered)
+      ? Color.alphaBlend(
+          base.fg.withValues(alpha: layerAlpha),
+          base.bg == Colors.transparent ? Colors.transparent : base.bg,
+        )
       : base.bg;
   return _Palette(
     bg,
     strongOnHover && base.fg == c.gray(7) ? c.text : base.fg,
     border: base.border,
-    ring: highlight ? base.ring : null,
+    ring: focused ? base.ring : null,
     bold: base.bold,
   );
 }
@@ -298,6 +303,7 @@ class _ButtonCore extends StatelessWidget {
     this.flat = false,
     this.underlineOnHover = false,
     this.height,
+    this.radius,
     this.shadow,
     this.tooltip,
     this.selected,
@@ -326,6 +332,7 @@ class _ButtonCore extends StatelessWidget {
   final bool flat;
   final bool underlineOnHover;
   final double? height;
+  final double? radius;
   final List<BoxShadow>? shadow;
   final String? tooltip;
   final bool? selected;
@@ -337,8 +344,8 @@ class _ButtonCore extends StatelessWidget {
 
   double get _height => height ?? (control ? _controlHeight(size) : _buttonHeight(size));
 
-  // Every button and control is a pill; icon-only buttons are circles.
-  double get _radius => _height / 2;
+  // Pill by default; FAB overrides to Material 3 16 dp rounded square.
+  double get _radius => radius ?? (_height / 2);
 
   double get _padding => control ? _controlPadding(size) : _buttonPadding(size);
 
