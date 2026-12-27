@@ -1,6 +1,6 @@
-# Google UI design system (theme 5)
+# Google UI design system (theme 6)
 
-The design spec for every app in this workspace, based on **Google UI (Material 3)**: crisp white and cool tonal surfaces (`#F0F4F9` light, `#131314` / `#1E1F20` dark), Google Blue accent (`#1A73E8` light, `#A8C7FA` dark), Google Sans typography, tonal active indicator pills, 16 dp cards and FABs, and 28 dp sheets and dialogs.
+The design spec for every app in this workspace, based on **Google Pixel / Material 3 Expressive**: crisp white and cool tonal surfaces (`#F0F4F9` light, `#131314` / `#1E1F20` dark), Google Blue accent (`#1A73E8` light, `#A8C7FA` dark), bundled offline Google Sans + Google Sans Code typography, segmented settings cards (20 dp outer / 4 dp inner corners with 2 dp gaps), 64 dp scroll-under tonal app bars, tonal active indicator pills, 16 dp cards and FABs, and 28 dp sheets and dialogs.
 
 Change a value here first, then in `lib/src/foundation/`, then verify in `example/`.
 
@@ -10,7 +10,7 @@ Change a value here first, then in `lib/src/foundation/`, then verify in `exampl
 - **Tonal selection.** Active navigation destinations, chips, segments, and list rows use `accentSoft` with high-contrast `onAccentSoft` text and icons. Primary CTAs and FABs use solid Google Blue (`accent`).
 - **Google color.** Google Blue `#1A73E8` is the default brand accent. Status colors follow Google's palette (Green `#1E8E3E`, Yellow `#F9AB00`, Red `#D93025`, Blue `#1A73E8`).
 - **Material 3 geometry.** 4 / 8 / 12 / 16 / 28 / full corner radii: 8 dp chips, 12 dp outlined fields, 16 dp cards and FABs, 28 dp dialogs and sheets, full pills for buttons and navigation indicators.
-- **Google Sans type.** Google Sans (regular 400, medium 500) and Google Sans Code for tabular monospace values.
+- **Google Sans type (offline bundled).** Subsetted Google Sans (400, 500, 600, 700, Latin + Devanagari) and Google Sans Code (400, 500) bundled directly in `theme/assets/fonts/` for zero-network instant rendering.
 
 ## 2. Color (`ui_colors.dart`)
 
@@ -85,7 +85,7 @@ Font: **Google Sans** (Google Fonts), monospace **Google Sans Code**.
 ## 5. Components
 
 - **Buttons**: Pill `UiButton` (40 / 48 / 56), circular `UiIconButton`, 16 dp squircle `UiFab`.
-- **Navigation**: `UiBottomNav` sits on `surface` with a 64×30 `accentSoft` active indicator pill; `UiSidebar`/`UiDrawer` use full-pill `accentSoft` active rows; `UiTabs` underline uses Google Blue label + 3 px rounded bar.
-- **Selection**: 8 dp `UiChip` with tonal `accentSoft` selected state, Material 3 outlined-off `UiSwitch`, `UiSegmentedControl` with tonal active pill.
-- **Inputs**: Outlined 12 dp fields with 1 px `borderStrong` outline and 2 px `accent` focused outline.
-- **Display**: 16 dp `UiCard` and `UiListGroup` with Google Blue group headers and tonal selected rows; rounded `UiStatusPill` and `UiTag`.
+- **Navigation**: `UiAppBar` (64 dp, Android `arrow_back_rounded`, tonal `surface` on scroll-under); `UiBottomNav` sits on tonal `surface` (no top border rule) with a 64×32 `accentSoft` active indicator pill; `UiSidebar`/`UiDrawer` use full-pill `accentSoft` active rows; `UiTabs` underline uses Google Blue label + 3 px rounded bar.
+- **Selection**: 8 dp `UiChip` with tonal `accentSoft` selected state, Material 3 52×32 `UiSwitch` (2 px outline off, checkmark thumb on), `UiSegmentedControl` with tonal active pill.
+- **Inputs**: Outlined 12 dp fields with 1 px `borderStrong` outline and 2 px `accent` focused outline; tonal borderless pill `UiSearchField`.
+- **Display**: 16 dp `UiCard`; Google Pixel Expressive segmented `UiListGroup` and `UiSliverListGroup` (20 dp outer corners, 4 dp inner corners, 2 dp row gap, 56 dp rows); rounded `UiStatusPill` and `UiTag`.

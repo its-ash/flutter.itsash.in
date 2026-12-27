@@ -1,20 +1,13 @@
 part of 'ui_selection.dart';
 
-/// Switch with an animated white thumb: Primary track when on, gray-3 when
-/// off. Not in the Figma kit; it uses the same tokens as the checkbox.
-/// Optional label and description. The whole row is tappable.
-///
-/// ```dart
-/// UiSwitch(wifi, label: 'Wi-Fi', onChanged: (v) => setState(() => wifi = v))
-/// ```
+/// Google Material 3 switch (52 × 32): 2 px `borderStrong` track outline with
+/// 16 dp thumb when off; solid `accent` track with 24 dp thumb and checkmark
+/// when on.
 class UiSwitch extends StatelessWidget {
   const UiSwitch(this.value, {super.key, this.onChanged, this.label, this.description});
 
   final bool value;
-
-  /// Called with the new value. Null disables the switch.
   final ValueChanged<bool>? onChanged;
-
   final String? label;
   final String? description;
 
@@ -43,10 +36,10 @@ class UiSwitch extends StatelessWidget {
 class _SwitchTrack extends StatelessWidget {
   const _SwitchTrack({required this.value, required this.state});
 
-  static const double width = 48;
-  static const double height = 28;
-  static const double _pad = 3;
-  static const double _thumbOn = height - _pad * 2;
+  static const double width = 52;
+  static const double height = 32;
+  static const double _pad = 4;
+  static const double _thumbOn = 24;
   static const double _thumbOff = 16;
 
   final bool value;
@@ -71,7 +64,7 @@ class _SwitchTrack extends StatelessWidget {
           decoration: BoxDecoration(
             color: Color.lerp(off, c.accent, t),
             borderRadius: UiRadius.all(UiRadius.full),
-            border: Border.all(color: Color.lerp(offBorder, c.accent, t)!, width: 1.5),
+            border: Border.all(color: Color.lerp(offBorder, c.accent, t)!, width: 2),
             boxShadow: _focusRing(c, state.focused),
           ),
           child: Align(
@@ -79,13 +72,19 @@ class _SwitchTrack extends StatelessWidget {
             child: AnimatedContainer(
               duration: context.motion(UiMotion.fast),
               curve: UiMotion.standard,
-              width: state.pressed ? thumbSize + 3 : thumbSize,
+              width: state.pressed ? thumbSize + 4 : thumbSize,
               height: thumbSize,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: thumbColor,
                 borderRadius: UiRadius.all(UiRadius.full),
-                boxShadow: t > 0.5 ? context.shadowSm : null,
               ),
+              child: t > 0.65
+                  ? Opacity(
+                      opacity: ((t - 0.65) / 0.35).clamp(0.0, 1.0),
+                      child: Icon(Icons.check_rounded, size: 15, color: c.accent),
+                    )
+                  : null,
             ),
           ),
         );

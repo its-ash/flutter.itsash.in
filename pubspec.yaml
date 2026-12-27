@@ -1,6 +1,6 @@
 name: theme
 description: "Flutter design system based on Google UI (Material 3): one light and one dark ThemeData with an optional accent, and a Ui* component library."
-version: 5.0.0
+version: 6.0.0
 homepage: https://github.com/its-ash/theme
 repository: https://github.com/its-ash/theme
 
@@ -11,7 +11,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  google_fonts: ^8.2.1
   package_info_plus: ^10.2.2
   shared_preferences: ^2.3.2
   url_launcher: ^6.3.2
@@ -23,3 +22,20 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
 flutter:
+  fonts:
+    - family: GoogleSans
+      fonts:
+        - asset: assets/fonts/GoogleSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/GoogleSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/GoogleSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/GoogleSans-Bold.ttf
+          weight: 700
+    - family: GoogleSansCode
+      fonts:
+        - asset: assets/fonts/GoogleSansCode-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/GoogleSansCode-Medium.ttf
+          weight: 500

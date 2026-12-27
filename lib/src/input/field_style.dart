@@ -67,11 +67,15 @@ InputDecoration fieldDecoration(
   bool enabled = true,
   double radius = UiRadius.md,
   bool multiline = false,
+  Color? fill,
+  bool tonalUnbordered = false,
 }) {
   final c = context.colors;
   final height = fieldHeight(size);
   final shape = fieldRadius(hasError: hasError, radius: radius);
   OutlineInputBorder border(BorderSide side) => OutlineInputBorder(borderRadius: shape, borderSide: side);
+  final unfocusedSide = tonalUnbordered && !hasError ? BorderSide.none : fieldBorder(c, hasError: hasError);
+  final disabledSide = tonalUnbordered ? BorderSide.none : fieldBorder(c, enabled: false);
   // Single-line fields center the text in [height]; multiline ones pad it.
   final vertical = multiline ? UiSpace.md : ((height - 22) / 2).floorToDouble();
   return InputDecoration(
@@ -79,7 +83,7 @@ InputDecoration fieldDecoration(
     hintStyle: TextStyle(color: enabled ? c.textSubtle : c.textDisabled, fontSize: size.fontSize),
     hintMaxLines: multiline ? null : 1,
     filled: true,
-    fillColor: fieldFill(c),
+    fillColor: fill ?? fieldFill(c),
     hoverColor: Colors.transparent,
     isDense: true,
     constraints: BoxConstraints(minHeight: height),
@@ -88,24 +92,24 @@ InputDecoration fieldDecoration(
         ? null
         : Padding(
             padding: EdgeInsetsDirectional.only(start: size.padding, end: UiSpace.md),
-            child: Icon(prefixIcon, size: 16),
+            child: Icon(prefixIcon, size: 18),
           ),
-    prefixIconConstraints: BoxConstraints(minHeight: height, minWidth: 16),
+    prefixIconConstraints: BoxConstraints(minHeight: height, minWidth: 18),
     prefixIconColor: enabled ? c.textSubtle : c.textDisabled,
     suffixIcon: suffix == null
         ? null
         : Padding(
             padding: const EdgeInsetsDirectional.only(end: UiSpace.sm),
             child: IconTheme.merge(
-              data: IconThemeData(size: 16, color: enabled ? c.textSubtle : c.textDisabled),
+              data: IconThemeData(size: 18, color: enabled ? c.textSubtle : c.textDisabled),
               child: suffix,
             ),
           ),
     suffixIconConstraints: BoxConstraints(minHeight: height - 8, minWidth: UiSpace.sm),
     counterText: '',
-    border: border(fieldBorder(c, hasError: hasError)),
-    enabledBorder: border(fieldBorder(c, hasError: hasError)),
-    disabledBorder: border(fieldBorder(c, enabled: false)),
+    border: border(unfocusedSide),
+    enabledBorder: border(unfocusedSide),
+    disabledBorder: border(disabledSide),
     focusedBorder: border(fieldBorder(c, focused: true, hasError: hasError)),
     errorBorder: border(fieldBorder(c, hasError: true)),
     focusedErrorBorder: border(fieldBorder(c, focused: true, hasError: true)),

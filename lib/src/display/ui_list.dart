@@ -7,33 +7,30 @@ import 'package:theme/src/display/display_shared.dart';
 import 'package:theme/src/display/ui_key_value.dart';
 import 'package:theme/src/foundation/foundation.dart';
 
-/// An icon in a tinted rounded square, used as a list or card leading.
-///
-/// ```dart
-/// UiIconBox(Icons.wifi_rounded, status: UiStatus.info)
-/// ```
+const double _outerGroupRadius = 20;
+const double _innerGroupRadius = 4;
+const double _segmentedGap = 2;
+
+BorderRadius _segmentRadius({required bool first, required bool last}) => BorderRadius.vertical(
+  top: Radius.circular(first ? _outerGroupRadius : _innerGroupRadius),
+  bottom: Radius.circular(last ? _outerGroupRadius : _innerGroupRadius),
+);
+
+/// An icon in a tinted rounded/circular container, used as a list or card leading.
 class UiIconBox extends StatelessWidget {
   const UiIconBox(
     this.icon, {
     super.key,
     this.status = UiStatus.accent,
     this.color,
-    this.size = 32,
+    this.size = 36,
     this.solid = false,
   });
 
   final IconData icon;
-
-  /// Tint of the box. Ignored when [color] is set.
   final UiStatus status;
-
-  /// Custom tint color (e.g. a brand or category color).
   final Color? color;
-
-  /// Width and height of the box.
   final double size;
-
-  /// Solid fill with contrasting icon instead of a soft tint.
   final bool solid;
 
   @override
@@ -54,19 +51,16 @@ class UiIconBox extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: bg, borderRadius: UiRadius.all(size >= 32 ? UiRadius.md : UiRadius.sm)),
-      child: Icon(icon, size: size * 0.56, color: fg),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: UiRadius.all(size >= 36 ? UiRadius.md : UiRadius.sm),
+      ),
+      child: Icon(icon, size: size * 0.54, color: fg),
     );
   }
 }
 
-/// A row with title, optional subtitle, leading and trailing widgets.
-///
-/// Inside a [UiListGroup] it draws iOS-style dividers that start under the text.
-///
-/// ```dart
-/// UiListTile('Notifications', icon: Icons.notifications_rounded, chevron: true, onTap: open)
-/// ```
+/// Google Material 3 list row with title, optional subtitle, leading and trailing.
 class UiListTile extends StatelessWidget {
   const UiListTile(
     this.title, {
@@ -90,36 +84,18 @@ class UiListTile extends StatelessWidget {
 
   final String title;
   final String? subtitle;
-
-  /// Any leading widget (avatar, checkbox, image). Takes precedence over [icon].
   final Widget? leading;
-
-  /// Shortcut for a [UiIconBox] leading.
   final IconData? icon;
   final UiStatus iconStatus;
   final Color? iconColor;
-
-  /// Any trailing widget (switch, badge, button).
   final Widget? trailing;
-
-  /// Short muted text shown at the end, before [trailing] (e.g. "English").
   final String? value;
-
-  /// Null means the row is not interactive (it still looks enabled).
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
-
-  /// Shows a chevron at the end, for rows that navigate.
   final bool chevron;
   final bool dense;
-
-  /// Danger-colored title and icon (e.g. "Delete account").
   final bool destructive;
-
-  /// Accent-tinted background.
   final bool selected;
-
-  /// When false the row is greyed out and ignores taps.
   final bool enabled;
   final int maxSubtitleLines;
 
@@ -129,7 +105,6 @@ class UiListTile extends StatelessWidget {
     final text = context.text;
     final divider = DisplayDividerScope.of(context);
 
-    // Google Material 3 list row: accentSoft highlight when selected.
     final titleColor = !enabled
         ? colors.textDisabled
         : selected
@@ -142,7 +117,7 @@ class UiListTile extends StatelessWidget {
         : selected
         ? colors.onAccentSoft.withValues(alpha: 0.8)
         : colors.textSubtle;
-    final iconSize = dense ? 24.0 : 28.0;
+    final iconSize = dense ? 28.0 : 36.0;
 
     Widget? lead = leading;
     if (lead == null && icon != null) {
@@ -154,6 +129,8 @@ class UiListTile extends StatelessWidget {
       );
     }
 
+    final titleStyle = (dense ? text.bodyMedium : text.bodyLarge)?.copyWith(color: titleColor);
+
     final primary = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -162,7 +139,7 @@ class UiListTile extends StatelessWidget {
           title,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: text.bodyMedium?.copyWith(color: titleColor),
+          style: titleStyle,
         ),
         if (subtitle != null)
           Padding(
@@ -201,8 +178,9 @@ class UiListTile extends StatelessWidget {
       end = trailing ?? valueText;
     }
 
+    final vPad = dense ? 8.0 : 12.0;
     final body = Padding(
-      padding: EdgeInsets.only(right: UiSpace.page, top: dense ? 6 : UiSpace.sm, bottom: dense ? 6 : UiSpace.sm),
+      padding: EdgeInsets.only(right: UiSpace.page, top: vPad, bottom: vPad),
       child: Row(
         children: [
           Expanded(
@@ -218,14 +196,14 @@ class UiListTile extends StatelessWidget {
           if (chevron)
             Padding(
               padding: const EdgeInsets.only(left: UiSpace.sm),
-              child: Icon(Icons.chevron_right_rounded, size: 16, color: mutedColor),
+              child: Icon(Icons.chevron_right_rounded, size: 20, color: mutedColor),
             ),
         ],
       ),
     );
 
     Widget row = ConstrainedBox(
-      constraints: BoxConstraints(minHeight: dense ? 36 : 44),
+      constraints: BoxConstraints(minHeight: dense ? 44 : 56),
       child: Row(
         children: [
           const SizedBox(width: UiSpace.page),
@@ -256,12 +234,9 @@ class UiListTile extends StatelessWidget {
   }
 }
 
-/// iOS-style grouped list: rows in a rounded surface with hairline dividers,
-/// and optional header and footer captions. Great for settings screens.
-///
-/// ```dart
-/// UiListGroup(header: 'Account', children: [UiListTile('Profile', chevron: true, onTap: open)])
-/// ```
+/// Google Pixel / Material 3 Expressive grouped list: when [inset] is true
+/// and [dividers] is true, renders segmented tonal surface cards (20 dp outer
+/// corners, 4 dp inner corners separated by a 2 dp gap, zero hairline clutter).
 class UiListGroup extends StatelessWidget {
   const UiListGroup({
     super.key,
@@ -273,15 +248,8 @@ class UiListGroup extends StatelessWidget {
   });
 
   final List<Widget> children;
-
-  /// Caption above the group.
   final String? header;
-
-  /// Caption below the group (help text).
   final String? footer;
-
-  /// Rounded, bordered card. When false the group is full-bleed with top and
-  /// bottom borders only.
   final bool inset;
   final bool dividers;
 
@@ -289,37 +257,54 @@ class UiListGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = context.text;
-    final rows = [
-      for (var i = 0; i < children.length; i++) ..._groupRow(children[i], divide: dividers && i < children.length - 1),
-    ];
+
+    final Widget content;
+    if (inset && dividers && children.length > 1) {
+      final last = children.length - 1;
+      content = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0) const SizedBox(height: _segmentedGap),
+            Material(
+              color: colors.surface,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(borderRadius: _segmentRadius(first: i == 0, last: i == last)),
+              child: _padGroupChild(children[i]),
+            ),
+          ],
+        ],
+      );
+    } else {
+      final rows = [
+        for (var i = 0; i < children.length; i++)
+          ..._groupRow(children[i], divide: !inset && dividers && i < children.length - 1),
+      ];
+      content = Material(
+        color: inset ? colors.surface : Colors.transparent,
+        clipBehavior: Clip.antiAlias,
+        shape: inset
+            ? RoundedRectangleBorder(borderRadius: UiRadius.all(_outerGroupRadius))
+            : Border.symmetric(horizontal: BorderSide(color: colors.border)),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
+      );
+    }
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (header != null) _GroupHeader(header!),
-        Material(
-          color: inset ? colors.surface : Colors.transparent,
-          clipBehavior: Clip.antiAlias,
-          shape: inset
-              ? RoundedRectangleBorder(borderRadius: UiRadius.all(UiRadius.lg))
-              : Border.symmetric(horizontal: BorderSide(color: colors.border)),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: rows),
-        ),
+        content,
         if (footer != null) _GroupFooter(footer!, style: text.bodySmall?.copyWith(color: colors.textSubtle)),
       ],
     );
   }
 }
 
-/// Lazy [UiListGroup] for long lists, as a sliver: only the rows near the
-/// screen are built. Same look: header, rounded surface, dividers, footer.
-///
-/// Put it in a `CustomScrollView` or `UiScaffold.slivers`.
-///
-/// ```dart
-/// UiSliverListGroup(header: 'Apps', itemCount: apps.length, itemBuilder: (context, i) => UiListTile(apps[i].name))
-/// ```
+/// Lazy [UiListGroup] sliver with the same Google Material 3 Expressive
+/// segmented surface geometry.
 class UiSliverListGroup extends StatelessWidget {
   const UiSliverListGroup({
     super.key,
@@ -332,18 +317,9 @@ class UiSliverListGroup extends StatelessWidget {
   });
 
   final int itemCount;
-
-  /// Builds row `index`. Called only when it comes near the screen.
   final IndexedWidgetBuilder itemBuilder;
-
-  /// Caption above the group.
   final String? header;
-
-  /// Caption below the group (help text).
   final String? footer;
-
-  /// Rounded, bordered card. When false the group is full-bleed with top and
-  /// bottom borders only.
   final bool inset;
   final bool dividers;
 
@@ -351,23 +327,35 @@ class UiSliverListGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final last = itemCount - 1;
-    final radius = Radius.circular(UiRadius.lg);
     final side = BorderSide(color: colors.border);
 
     Widget row(BuildContext context, int i) {
       final first = i == 0;
       final end = i == last;
+      if (inset) {
+        final radius = dividers
+            ? _segmentRadius(first: first, last: end)
+            : BorderRadius.vertical(
+                top: first ? const Radius.circular(_outerGroupRadius) : Radius.zero,
+                bottom: end ? const Radius.circular(_outerGroupRadius) : Radius.zero,
+              );
+        Widget card = Material(
+          color: colors.surface,
+          clipBehavior: dividers || first || end ? Clip.antiAlias : Clip.none,
+          shape: RoundedRectangleBorder(borderRadius: radius),
+          child: _padGroupChild(itemBuilder(context, i)),
+        );
+        if (dividers && !end) {
+          card = Padding(
+            padding: const EdgeInsets.only(bottom: _segmentedGap),
+            child: card,
+          );
+        }
+        return card;
+      }
       return Material(
-        color: inset ? colors.surface : Colors.transparent,
-        clipBehavior: first || end ? Clip.antiAlias : Clip.none,
-        shape: inset
-            ? RoundedRectangleBorder(
-                borderRadius: BorderRadius.vertical(
-                  top: first ? radius : Radius.zero,
-                  bottom: end ? radius : Radius.zero,
-                ),
-              )
-            : Border(top: first ? side : BorderSide.none, bottom: end ? side : BorderSide.none),
+        color: Colors.transparent,
+        shape: Border(top: first ? side : BorderSide.none, bottom: end ? side : BorderSide.none),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -389,19 +377,20 @@ class UiSliverListGroup extends StatelessWidget {
   }
 }
 
-/// One row of a list group, plus its divider when it needs one.
-List<Widget> _groupRow(Widget child, {required bool divide}) {
-  if (child is UiListTile) return [DisplayDividerScope(divider: divide, child: child)];
-  // Key-value rows have no horizontal padding of their own: inset them
-  // like a UiListTile so the text does not touch the card edge.
+Widget _padGroupChild(Widget child) {
   final padded = child is UiKeyValue || child is UiKeyValueList
       ? Padding(
           padding: const EdgeInsets.symmetric(horizontal: UiSpace.page),
           child: child,
         )
       : child;
+  return DisplayDividerScope(divider: false, child: padded);
+}
+
+List<Widget> _groupRow(Widget child, {required bool divide}) {
+  if (child is UiListTile) return [DisplayDividerScope(divider: divide, child: child)];
   return [
-    DisplayDividerScope(divider: false, child: padded),
+    _padGroupChild(child),
     if (divide) const Divider(height: 1, indent: UiSpace.page),
   ];
 }
@@ -419,7 +408,7 @@ class _GroupHeader extends StatelessWidget {
         text,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: context.text.labelLarge?.copyWith(color: context.colors.accent),
+        style: context.text.titleSmall?.copyWith(color: context.colors.accent),
       ),
     );
   }
@@ -440,10 +429,6 @@ class _GroupFooter extends StatelessWidget {
   }
 }
 
-/// Two-slot row for [UiListTile]: lays out the trailing control at its natural
-/// width up to `maxWidth - minPrimaryWidth - gap` (so wide controls shrink
-/// cleanly without capping normal controls at 50%), aligns it to the end edge,
-/// and gives all remaining width to the title column.
 class _TileSplitRow extends MultiChildRenderObjectWidget {
   const _TileSplitRow({
     required this.gap,

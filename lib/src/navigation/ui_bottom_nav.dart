@@ -5,17 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:theme/src/foundation/foundation.dart';
 import 'package:theme/src/navigation/ui_nav_item.dart';
 
-/// Bottom navigation bar for phones.
+/// Google Material 3 bottom navigation bar for phones.
 ///
-/// The standard bar sits flush at the bottom on the page background with a
-/// top Overlay rule; the selected item is Primary, the rest gray-5. The
-/// [floating] variant is a softly rounded bar (radius 14) with a shadow, inset from the screen
-/// edges and lifted above the home indicator. Set `extendBody: true` on the
-/// `Scaffold` so content scrolls behind a floating bar (`UiShell` does this).
-///
-/// ```dart
-/// UiBottomNav(items: items, index: tab, onChanged: (i) => setState(() => tab = i));
-/// ```
+/// Sits on tonal `surface` (`#F0F4F9` light, `#1E1F20` dark) without a top
+/// divider rule, using a `64 × 32` `accentSoft` active pill indicator.
 class UiBottomNav extends StatelessWidget {
   const UiBottomNav({
     super.key,
@@ -27,17 +20,9 @@ class UiBottomNav extends StatelessWidget {
   });
 
   final List<UiNavItem> items;
-
-  /// Index of the selected item.
   final int index;
-
-  /// Called with the tapped index. Null disables the bar.
   final ValueChanged<int>? onChanged;
-
-  /// Rounded (radius 14) bar that floats above the content.
   final bool floating;
-
-  /// Shows labels under the icons. Icons get a tooltip when false.
   final bool showLabels;
 
   @override
@@ -46,7 +31,7 @@ class UiBottomNav extends StatelessWidget {
     final safeBottom = MediaQuery.paddingOf(context).bottom;
     final onChanged = this.onChanged;
     final row = SizedBox(
-      height: showLabels ? 60 : 52,
+      height: showLabels ? 68 : 56,
       child: Row(
         children: [
           for (var i = 0; i < items.length; i++)
@@ -90,11 +75,8 @@ class UiBottomNav extends StatelessWidget {
         ),
       );
     } else {
-      bar = DecoratedBox(
-        decoration: BoxDecoration(
-          color: c.surface,
-          border: Border(top: BorderSide(color: c.border)),
-        ),
+      bar = ColoredBox(
+        color: c.surface,
         child: Material(
           type: MaterialType.transparency,
           child: Padding(
@@ -120,7 +102,6 @@ class _BottomNavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final enabled = onTap != null;
-    // Material 3 active indicator pill: accentSoft pill behind the active icon.
     final iconColor = !enabled
         ? c.textDisabled
         : selected
@@ -145,20 +126,20 @@ class _BottomNavItem extends StatelessWidget {
               duration: d,
               curve: UiMotion.emphasized,
               width: pillWidth,
-              height: 30,
+              height: 32,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: pillColor, borderRadius: UiRadius.all(UiRadius.full)),
-              child: item.buildIcon(context, selected: selected, color: iconColor, size: 22),
+              child: item.buildIcon(context, selected: selected, color: iconColor, size: 24),
             ),
             if (showLabels) ...[
-              const SizedBox(height: UiSpace.xxs),
+              const SizedBox(height: UiSpace.xs),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: UiSpace.xs),
                 child: AnimatedDefaultTextStyle(
                   duration: d,
-                  style: context.text.labelSmall!.copyWith(
+                  style: context.text.labelMedium!.copyWith(
                     color: labelColor,
-                    letterSpacing: 0,
+                    letterSpacing: 0.1,
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                   ),
                   child: Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center),
@@ -172,8 +153,9 @@ class _BottomNavItem extends StatelessWidget {
 
     content = InkWell(
       onTap: onTap,
-      borderRadius: UiRadius.all(UiRadius.md),
-      splashFactory: NoSplash.splashFactory,
+      borderRadius: UiRadius.all(UiRadius.lg),
+      splashColor: c.accent.withValues(alpha: 0.08),
+      highlightColor: Colors.transparent,
       child: content,
     );
     if (!showLabels) content = Tooltip(message: item.label, child: content);

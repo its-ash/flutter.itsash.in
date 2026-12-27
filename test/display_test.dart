@@ -114,7 +114,7 @@ void main() {
   });
 
   group('UiListTile / UiListGroup', () {
-    testWidgets('dividers between rows only', (tester) async {
+    testWidgets('segmented cards when inset, dividers when full-bleed', (tester) async {
       await pumpUi(
         tester,
         const UiListGroup(
@@ -127,21 +127,32 @@ void main() {
           ],
         ),
       );
-      expect(find.byType(Divider), findsNWidgets(2));
+      expect(find.byType(Divider), findsNothing);
       expect(find.text('Account'), findsOneWidget);
       expect(find.text('Footer help'), findsOneWidget);
       expect(find.text('English'), findsOneWidget);
       expect(find.byIcon(Icons.chevron_right_rounded), findsOneWidget);
       expect(find.byType(UiIconBox), findsOneWidget);
 
-      // Divider of the row with a leading icon starts under the text.
+      await pumpUi(
+        tester,
+        const UiListGroup(
+          inset: false,
+          children: [
+            UiListTile('One', icon: Icons.person),
+            UiListTile('Two', subtitle: 'Sub'),
+            UiListTile('Three', value: 'English', chevron: true),
+          ],
+        ),
+      );
+      expect(find.byType(Divider), findsNWidgets(2));
       final firstDivider = tester.getTopLeft(find.byType(Divider).first);
       final firstTitle = tester.getTopLeft(find.text('One'));
       expect(firstDivider.dx, closeTo(firstTitle.dx, 0.5));
     });
 
-    testWidgets('non-tile children get group dividers', (tester) async {
-      await pumpUi(tester, const UiListGroup(children: [Text('a'), Text('b'), UiListTile('c')]));
+    testWidgets('non-tile children segment cleanly in inset group and divide in full-bleed', (tester) async {
+      await pumpUi(tester, const UiListGroup(inset: false, children: [Text('a'), Text('b'), UiListTile('c')]));
       expect(find.byType(Divider), findsNWidgets(2));
     });
 

@@ -34,12 +34,10 @@ void main() {
     });
   });
 
-  testWidgets('UiDeveloperSection shows the developer and portfolio', (tester) async {
+  testWidgets('UiDeveloperSection renders nothing', (tester) async {
     await _pump(tester, const UiDeveloperSection());
-    expect(find.text('Developer'), findsOneWidget);
-    expect(find.text('Developed by'), findsOneWidget);
-    expect(find.text('Ashvini Jangid'), findsOneWidget);
-    expect(find.text('itsash.github.io'), findsOneWidget);
+    expect(find.text('Developer'), findsNothing);
+    expect(find.text('Developed by'), findsNothing);
   });
 
   testWidgets('UiUpdateSection without checking shows version and download row', (tester) async {

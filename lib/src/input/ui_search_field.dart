@@ -190,6 +190,9 @@ class _UiSearchFieldState extends State<UiSearchField> {
           suffix: suffix,
           size: w.size,
           enabled: w.enabled,
+          radius: UiRadius.full,
+          fill: c.surface,
+          tonalUnbordered: true,
         ),
       ),
     );

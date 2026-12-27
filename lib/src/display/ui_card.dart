@@ -4,25 +4,23 @@ import 'package:theme/src/foundation/foundation.dart';
 
 /// Visual style of a [UiCard].
 enum UiCardVariant {
-  /// Page-colored fill with a 1 px hairline border, radius 24. The default
-  /// (Nova cart item card).
+  /// Page-colored fill with a 1 px hairline border, radius 16.
   outlined,
 
-  /// Translucent Overlay fill, no border.
+  /// Cool tonal container surface (`#F0F4F9` light, `#1E1F20` dark), no border.
   filled,
 
-  /// Surface with a level 2 shadow.
+  /// Raised surface with Google Material level 2 shadow.
   elevated,
 
   /// No fill and no border; only shows feedback when tapped.
   ghost,
 }
 
-/// A rounded content container with optional header, footer and tap feedback.
+/// Google Material 3 rounded content container.
 ///
-/// ```dart
-/// UiCard(child: Text('Hello'), onTap: open)
-/// ```
+/// Optimized: non-interactive, unselected cards skip `AnimatedContainer` and
+/// `AnimatedScale` wrappers to minimize widget depth in scrollable lists.
 class UiCard extends StatefulWidget {
   const UiCard({
     super.key,
@@ -39,22 +37,12 @@ class UiCard extends StatefulWidget {
   });
 
   final Widget child;
-
-  /// Padding around [child], [header] and [footer].
   final EdgeInsetsGeometry padding;
-
-  /// Makes the card tappable with press feedback.
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final UiCardVariant variant;
-
-  /// Shows an accent border and focus ring.
   final bool selected;
-
-  /// Shown above [child], separated by a divider.
   final Widget? header;
-
-  /// Shown below [child], separated by a divider.
   final Widget? footer;
   final double radius;
   final String? semanticLabel;
@@ -81,7 +69,7 @@ class _UiCardState extends State<UiCard> {
     final Color fill = switch (widget.variant) {
       UiCardVariant.outlined => colors.background,
       UiCardVariant.elevated => colors.surfaceRaised,
-      UiCardVariant.filled => colors.surfaceMuted,
+      UiCardVariant.filled => colors.surface,
       UiCardVariant.ghost => Colors.transparent,
     };
     final Color borderColor = selected
@@ -113,7 +101,7 @@ class _UiCardState extends State<UiCard> {
       color: selected && widget.variant == UiCardVariant.ghost ? colors.accentSoft : fill,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
-        side: BorderSide(color: borderColor),
+        side: BorderSide(color: borderColor, width: selected ? 1.5 : 1),
       ),
       clipBehavior: Clip.antiAlias,
       child: content,
@@ -123,12 +111,13 @@ class _UiCardState extends State<UiCard> {
       if (widget.variant == UiCardVariant.elevated) ...context.shadowMd,
       if (selected) ...UiShadows.ring(colors.accent),
     ];
-    card = AnimatedContainer(
-      duration: context.motion(UiMotion.normal),
-      curve: UiMotion.standard,
-      decoration: BoxDecoration(borderRadius: radius, boxShadow: shadows),
-      child: card,
-    );
+
+    if (shadows.isNotEmpty || _interactive || selected) {
+      card = DecoratedBox(
+        decoration: BoxDecoration(borderRadius: radius, boxShadow: shadows),
+        child: card,
+      );
+    }
 
     if (_interactive) {
       card = AnimatedScale(

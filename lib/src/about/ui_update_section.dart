@@ -47,11 +47,22 @@ abstract final class UiUpdater {
       final json = jsonDecode(body) as Map<String, dynamic>;
       final tag = (json['tag_name'] as String? ?? '').replaceFirst(RegExp('^v'), '');
       var apk = latestApkUrl(storeId, owner: owner, repo: repo);
+      String? fallbackApk;
       for (final a in (json['assets'] as List? ?? const [])) {
-        if (a is Map && a['name'] == '$storeId.apk' && a['browser_download_url'] is String) {
-          apk = a['browser_download_url'] as String;
+        if (a is Map && a['browser_download_url'] is String) {
+          final name = a['name'];
+          final url = a['browser_download_url'] as String;
+          if (name == '$storeId.apk') {
+            apk = url;
+            fallbackApk = null;
+            break;
+          }
+          if (fallbackApk == null && name is String && name.toLowerCase().endsWith('.apk')) {
+            fallbackApk = url;
+          }
         }
       }
+      if (fallbackApk != null) apk = fallbackApk;
       return UiRelease(version: tag, apkUrl: apk);
     } finally {
       client.close(force: true);

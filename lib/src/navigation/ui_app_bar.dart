@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:theme/src/foundation/foundation.dart';
 
-const double _toolbarHeight = 56;
+const double _toolbarHeight = 64;
 
 /// Back (or close, for full-screen dialogs) button. Null when there is
 /// nothing to go back to and [back] is not forced.
@@ -13,7 +13,7 @@ Widget? _backButton(BuildContext context, {bool? back, VoidCallback? onBack}) {
   final close = route is PageRoute && route.fullscreenDialog;
   final l = MaterialLocalizations.of(context);
   return IconButton(
-    icon: Icon(close ? Icons.close_rounded : Icons.arrow_back_ios_new_rounded, size: close ? 22 : 18),
+    icon: Icon(close ? Icons.close_rounded : Icons.arrow_back_rounded, size: 24),
     tooltip: close ? l.closeButtonTooltip : l.backButtonTooltip,
     onPressed: onBack ?? () => Navigator.maybePop(context),
   );
@@ -22,13 +22,8 @@ Widget? _backButton(BuildContext context, {bool? back, VoidCallback? onBack}) {
 List<Widget>? _withEndGap(List<Widget>? actions) =>
     actions == null || actions.isEmpty ? actions : [...actions, const SizedBox(width: UiSpace.sm)];
 
-/// Top app bar with title, optional subtitle, actions and an automatic back
-/// button. [large] adds the Figma "title bar" big title (H1, 29 / 36
-/// semibold) under the toolbar.
-///
-/// ```dart
-/// Scaffold(appBar: UiAppBar(title: 'Settings', actions: [IconButton(...)]));
-/// ```
+/// Google Material 3 top app bar (64 dp) with automatic Android back arrow,
+/// tonal scroll-under elevation, optional subtitle, actions and [large] title.
 class UiAppBar extends StatelessWidget implements PreferredSizeWidget {
   const UiAppBar({
     super.key,
@@ -47,33 +42,15 @@ class UiAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   final String? title;
-
-  /// Custom title widget. Used instead of [title].
   final Widget? titleWidget;
-
-  /// Second line under the title.
   final String? subtitle;
-
-  /// Replaces the automatic back button.
   final Widget? leading;
   final List<Widget>? actions;
-
-  /// Shows a back button. Null shows it when the route can be popped.
   final bool? back;
-
-  /// Called by the back button. Defaults to `Navigator.maybePop`.
   final VoidCallback? onBack;
-
-  /// Widget under the toolbar, such as `UiTabs` wrapped in `PreferredSize`.
   final PreferredSizeWidget? bottom;
-
-  /// Centers the title. Defaults to the platform style (start-aligned).
   final bool? centerTitle;
-
-  /// Large title under the toolbar.
   final bool large;
-
-  /// Hairline under the bar.
   final bool border;
   final Color? backgroundColor;
 
@@ -162,12 +139,7 @@ class UiAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-/// Sliver app bar for `CustomScrollView`. By default it shows an iOS-style
-/// large title that shrinks into the toolbar as the content scrolls.
-///
-/// ```dart
-/// CustomScrollView(slivers: [const UiSliverAppBar(title: 'Inbox'), SliverList(...)]);
-/// ```
+/// Google Material 3 collapsing large-title sliver app bar.
 class UiSliverAppBar extends StatelessWidget {
   const UiSliverAppBar({
     super.key,
@@ -186,19 +158,11 @@ class UiSliverAppBar extends StatelessWidget {
   final String title;
   final Widget? leading;
   final List<Widget>? actions;
-
-  /// Shows a back button. Null shows it when the route can be popped.
   final bool? back;
   final VoidCallback? onBack;
   final PreferredSizeWidget? bottom;
-
-  /// Large collapsing title. False gives a plain toolbar.
   final bool large;
-
-  /// Keeps the toolbar visible when scrolled.
   final bool pinned;
-
-  /// Shows the bar again as soon as the user scrolls up.
   final bool floating;
   final Color? backgroundColor;
 
@@ -216,7 +180,7 @@ class UiSliverAppBar extends StatelessWidget {
         pinned: pinned,
         floating: floating,
         toolbarHeight: _toolbarHeight,
-        expandedHeight: 128 + (bottom?.preferredSize.height ?? 0),
+        expandedHeight: 136 + (bottom?.preferredSize.height ?? 0),
         backgroundColor: backgroundColor,
       );
     }

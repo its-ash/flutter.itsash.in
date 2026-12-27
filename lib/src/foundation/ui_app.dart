@@ -199,10 +199,26 @@ class UiApp extends StatefulWidget {
 
 class _UiAppState extends State<UiApp> {
   UiThemeController? _own;
+  ThemeData? _cachedLight;
+  ThemeData? _cachedDark;
+  Color? _cachedAccent;
+  String? _cachedFontFamily;
+  bool _hasCache = false;
 
   UiThemeController get _controller =>
       widget.controller ??
       (_own ??= UiThemeController(mode: widget.themeMode ?? ThemeMode.light, accent: widget.accent));
+
+  (ThemeData, ThemeData) _themesFor(Color? accent, String? fontFamily) {
+    if (!_hasCache || _cachedAccent != accent || _cachedFontFamily != fontFamily) {
+      _cachedAccent = accent;
+      _cachedFontFamily = fontFamily;
+      _cachedLight = UiTheme.light(accent: accent, fontFamily: fontFamily);
+      _cachedDark = UiTheme.dark(accent: accent, fontFamily: fontFamily);
+      _hasCache = true;
+    }
+    return (_cachedLight!, _cachedDark!);
+  }
 
   @override
   void initState() {
@@ -256,8 +272,7 @@ class _UiAppState extends State<UiApp> {
       child: ListenableBuilder(
         listenable: controller,
         builder: (context, _) {
-          final light = UiTheme.light(accent: controller.accent, fontFamily: widget.fontFamily);
-          final dark = UiTheme.dark(accent: controller.accent, fontFamily: widget.fontFamily);
+          final (light, dark) = _themesFor(controller.accent, widget.fontFamily);
           final w = widget;
           final size = controller.textSize;
           Widget builder(BuildContext c, Widget? child) => _build(c, child, size);

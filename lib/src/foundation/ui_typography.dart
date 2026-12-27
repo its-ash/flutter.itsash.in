@@ -1,40 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Type scale of the Google UI design system (Material 3).
 ///
-/// Uses **Google Sans** (via `google_fonts`) in regular (400), medium (500)
-/// and semibold (600), with **Google Sans Code** for monospace values.
-///
-/// | Style | Use | Size / line | Weight |
-/// |---|---|---|---|
-/// | displayLarge | hero numbers | 48 / 56 | 500 |
-/// | displayMedium | big totals | 40 / 48 | 500 |
-/// | displaySmall | screen title | 32 / 40 | 500 |
-/// | headlineLarge | H1 | 28 / 36 | 500 |
-/// | headlineMedium | H2 | 24 / 32 | 500 |
-/// | headlineSmall | H3, dialog title | 22 / 28 | 500 |
-/// | titleLarge | app bar, card title | 20 / 26 | 500 |
-/// | titleMedium | section title, list title | 16 / 24 | 500 |
-/// | titleSmall | small title | 14 / 20 | 500 |
-/// | bodyLarge | lead text | 16 / 24 | 400 |
-/// | bodyMedium | body | 14 / 20 | 400 |
-/// | bodySmall | caption (muted) | 12 / 16 | 400 |
-/// | labelLarge | buttons, chips | 14 / 20 | 500 |
-/// | labelMedium | small buttons, tags | 12 / 16 | 500 |
-/// | labelSmall | badges | 11 / 16 | 500 |
-///
-/// Pass a `fontFamily` to `UiTheme.light` / `UiTheme.dark` to use a bundled
-/// font instead, or set [UiTypography.useGoogleFonts] to `false` (tests,
-/// offline builds) to fall back to the platform font.
+/// Uses bundled **Google Sans** (`package: 'theme'`) in regular (400), medium
+/// (500), semibold (600) and bold (700), with bundled **Google Sans Code** for
+/// monospace values — 100% offline with zero network calls or startup flash.
 abstract final class UiTypography {
-  /// When false, no font is fetched from Google Fonts.
+  /// When false (used by widget tests), uses the platform/test default font.
   static bool useGoogleFonts = true;
+
+  static const String _sansFamily = 'GoogleSans';
+  static const String _monoFamily = 'GoogleSansCode';
+  static const String _pkg = 'theme';
 
   /// Builds the [TextTheme] for one palette.
   static TextTheme textTheme({required Color text, required Color muted, String? fontFamily}) {
+    final useBundled = fontFamily == null && useGoogleFonts;
+    final family = fontFamily ?? (useBundled ? _sansFamily : null);
+    final pkg = useBundled ? _pkg : null;
+
     TextStyle s(double size, double line, FontWeight w, {Color? color, double tracking = 0}) => TextStyle(
-      fontFamily: fontFamily,
+      fontFamily: family,
+      package: pkg,
       fontSize: size,
       fontWeight: w,
       height: line / size,
@@ -44,7 +31,7 @@ abstract final class UiTypography {
     const medium = FontWeight.w500;
     const regular = FontWeight.w400;
 
-    final base = TextTheme(
+    return TextTheme(
       displayLarge: s(48, 56, medium, tracking: -0.25),
       displayMedium: s(40, 48, medium),
       displaySmall: s(32, 40, medium),
@@ -61,19 +48,17 @@ abstract final class UiTypography {
       labelMedium: s(12, 16, medium, tracking: 0.2),
       labelSmall: s(11, 16, medium, tracking: 0.3),
     );
-    if (fontFamily != null || !useGoogleFonts) return base;
-    return GoogleFonts.googleSansTextTheme(base);
   }
 
   /// Monospaced style for codes, OTPs, IDs and tabular numbers.
   static TextStyle mono({double fontSize = 14, FontWeight fontWeight = FontWeight.w500, Color? color}) {
-    final style = TextStyle(
+    return TextStyle(
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
-      fontFamily: 'monospace',
+      fontFamily: useGoogleFonts ? _monoFamily : 'monospace',
+      package: useGoogleFonts ? _pkg : null,
       fontFeatures: const [FontFeature.tabularFigures()],
     );
-    return useGoogleFonts ? GoogleFonts.googleSansCode(textStyle: style) : style;
   }
 }

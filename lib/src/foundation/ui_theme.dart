@@ -83,7 +83,8 @@ abstract final class UiTheme {
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
       statusBarBrightness: c.brightness,
-      systemNavigationBarColor: c.background,
+      systemNavigationBarColor: c.surface,
+      systemNavigationBarDividerColor: Colors.transparent,
       systemNavigationBarIconBrightness: dark ? Brightness.light : Brightness.dark,
     );
 
@@ -118,18 +119,21 @@ abstract final class UiTheme {
         },
       ),
       appBarTheme: AppBarThemeData(
-        backgroundColor: c.background,
+        backgroundColor: WidgetStateColor.resolveWith(
+          (s) => s.contains(WidgetState.scrolledUnder) ? c.surface : c.background,
+        ),
         foregroundColor: c.text,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        scrolledUnderElevation: 0,
+        scrolledUnderElevation: 2,
+        shadowColor: Colors.transparent,
         centerTitle: false,
         titleSpacing: UiSpace.page,
         toolbarHeight: 64,
         systemOverlayStyle: overlay,
-        titleTextStyle: text.titleLarge,
-        iconTheme: IconThemeData(color: c.text, size: 22),
-        actionsIconTheme: IconThemeData(color: c.text, size: 22),
+        titleTextStyle: text.headlineSmall,
+        iconTheme: IconThemeData(color: c.text, size: 24),
+        actionsIconTheme: IconThemeData(color: c.text, size: 24),
       ),
       cardTheme: CardThemeData(
         color: c.surface,
@@ -295,17 +299,22 @@ abstract final class UiTheme {
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? c.onAccent : (dark ? c.gray(6) : Colors.white),
+          (s) => s.contains(WidgetState.selected) ? c.onAccent : c.borderStrong,
         ),
         trackColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.disabled)
               ? c.gray(2)
               : s.contains(WidgetState.selected)
               ? c.accent
-              : c.gray(3),
+              : c.surface,
         ),
-        trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
-        thumbIcon: const WidgetStatePropertyAll(null),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? Colors.transparent : c.borderStrong,
+        ),
+        trackOutlineWidth: const WidgetStatePropertyAll(2),
+        thumbIcon: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? Icon(Icons.check_rounded, size: 15, color: c.accent) : null,
+        ),
       ),
       // Slider: 4 px gray-3 track filled with Primary, 20 px Primary thumb.
       sliderTheme: SliderThemeData(
@@ -482,9 +491,9 @@ abstract final class UiTheme {
       ),
       searchBarTheme: SearchBarThemeData(
         elevation: const WidgetStatePropertyAll(0),
-        backgroundColor: WidgetStatePropertyAll(c.background),
+        backgroundColor: WidgetStatePropertyAll(c.surface),
         surfaceTintColor: const WidgetStatePropertyAll(Colors.transparent),
-        side: WidgetStatePropertyAll(BorderSide(color: c.borderStrong)),
+        side: const WidgetStatePropertyAll(BorderSide.none),
         shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: r(UiRadius.full))),
         hintStyle: WidgetStatePropertyAll(text.bodyMedium!.copyWith(color: c.textSubtle)),
         textStyle: WidgetStatePropertyAll(text.bodyMedium),

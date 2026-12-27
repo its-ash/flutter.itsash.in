@@ -1,45 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:theme/src/display/display.dart';
-
-/// Who made the apps. Shown by [UiDeveloperSection].
+/// Developer metadata helper kept for backwards compatibility.
 abstract final class UiDeveloper {
-  static const name = 'Ashvini Jangid';
+  static const name = '';
   static const website = 'https://itsash.github.io';
-
-  /// [website] without the scheme, for display.
   static const websiteLabel = 'itsash.github.io';
 }
 
-/// The "Developer" group at the bottom of every app's settings screen:
-/// "Developed by Ashvini Jangid" and a link to the portfolio.
-///
-/// ```dart
-/// const UiDeveloperSection()
-/// ```
+/// Deprecated developer footer section; intentionally renders nothing.
 class UiDeveloperSection extends StatelessWidget {
   const UiDeveloperSection({super.key, this.header = 'Developer'});
 
-  /// Caption above the group.
   final String header;
 
   @override
-  Widget build(BuildContext context) {
-    return UiListGroup(
-      header: header,
-      children: [
-        const UiListTile('Developed by', icon: Icons.person_rounded, value: UiDeveloper.name),
-        UiListTile(
-          'Portfolio',
-          subtitle: UiDeveloper.websiteLabel,
-          icon: Icons.language_rounded,
-          trailing: const Icon(Icons.open_in_new_rounded, size: 18),
-          onTap: () => UiUrl.open(UiDeveloper.website),
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
 /// Opens links outside the app.
